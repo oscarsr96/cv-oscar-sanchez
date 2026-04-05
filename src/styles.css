@@ -162,6 +162,36 @@ a:hover {
   color: var(--color-on-primary);
 }
 
+/* ---- MOBILE ACTIONS ---- */
+.mobile-actions {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .mobile-actions {
+    display: flex;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    padding: 12px 20px;
+    gap: 10px;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-top: 1px solid var(--color-border);
+    justify-content: center;
+  }
+  .mobile-actions .btn-download {
+    flex: 1;
+    text-align: center;
+  }
+  .footer {
+    padding-bottom: 80px;
+  }
+}
+
 /* ---- HERO ---- */
 .hero {
   min-height: 100vh;
@@ -404,10 +434,15 @@ section {
   letter-spacing: -0.02em;
 }
 
+a.timeline-company,
 .timeline-company {
   font-size: 14px;
   color: var(--color-primary);
   font-weight: 500;
+}
+
+a.timeline-company:hover {
+  text-decoration: underline;
 }
 
 .timeline-meta {

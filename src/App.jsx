@@ -44,7 +44,7 @@ const i18n = {
       title: 'Trayectoria profesional',
       items: [
         { role: 'TFM Director', company: 'UNIR', type: 'Part-time', period: 'Mar 2026 — Presente', desc: 'Dirijo y evalúo Trabajos Fin de Máster en programas de Inteligencia Artificial, guiando a alumnos en sus proyectos de investigación aplicada.', tags: ['AI Research', 'Mentoring', 'Academic Review'], active: true },
-        { role: 'ML/DL Professor', company: 'CUNEF Universidad', type: 'Part-time', period: 'Jun 2025 — Presente', desc: 'Profesor de Machine Learning y Deep Learning en una de las universidades de negocios más prestigiosas de Madrid. Diseño programas formativos que combinan teoría con aplicación real en industria.', tags: ['Machine Learning', 'Deep Learning', 'Teaching', 'Python'], active: true },
+        { role: 'ML/DL Professor', company: 'CUNEF Universidad', companyUrl: 'https://www.cunef.edu/en/faculty-and-research/sanchez-rueda-oscar/', type: 'Part-time', period: 'Jun 2025 — Presente', desc: 'Profesor de Machine Learning y Deep Learning en una de las universidades de negocios más prestigiosas de Madrid. Diseño programas formativos que combinan teoría con aplicación real en industria.', tags: ['Machine Learning', 'Deep Learning', 'Teaching', 'Python'], active: true },
         { role: 'Head of Data / Cloud / AI', company: 'Ego Cogito', type: 'Full-time', period: 'Oct 2020 — Mar 2026 · 5 años 6 meses', desc: 'Lideré la transformación digital como CTO de facto: arquitectura cloud en GCP, pipelines ETL, automatización de procesos y estrategia de datos para clientes de alto impacto. Crecimiento desde Data Engineer a Head del departamento en 15 meses.', tags: ['GCP', 'BigQuery', 'Python', 'ETL', 'Cloud Architecture', 'Leadership'], active: false },
         { role: 'Associate Consultant', company: 'Boston Consulting Group', type: 'Full-time', period: 'Sep 2018 — Oct 2020 · 2 años 2 meses', desc: 'Consultoría estratégica y desarrollo backend en Python para proyectos de grandes empresas. Participación en equipos multidisciplinares resolviendo problemas complejos de negocio con tecnología.', tags: ['Python', 'Strategy', 'Backend', 'Consulting'], active: false },
       ],
@@ -96,7 +96,7 @@ const i18n = {
       title: 'Professional journey',
       items: [
         { role: 'MSc Thesis Director', company: 'UNIR', type: 'Part-time', period: 'Mar 2026 — Present', desc: 'Supervising and evaluating Master\'s theses in Artificial Intelligence programs, guiding students through applied research projects.', tags: ['AI Research', 'Mentoring', 'Academic Review'], active: true },
-        { role: 'ML/DL Professor', company: 'CUNEF Universidad', type: 'Part-time', period: 'Jun 2025 — Present', desc: 'Machine Learning and Deep Learning professor at one of Madrid\'s most prestigious business universities. Designing curricula that bridge theory with real industry applications.', tags: ['Machine Learning', 'Deep Learning', 'Teaching', 'Python'], active: true },
+        { role: 'ML/DL Professor', company: 'CUNEF Universidad', companyUrl: 'https://www.cunef.edu/en/faculty-and-research/sanchez-rueda-oscar/', type: 'Part-time', period: 'Jun 2025 — Present', desc: 'Machine Learning and Deep Learning professor at one of Madrid\'s most prestigious business universities. Designing curricula that bridge theory with real industry applications.', tags: ['Machine Learning', 'Deep Learning', 'Teaching', 'Python'], active: true },
         { role: 'Head of Data / Cloud / AI', company: 'Ego Cogito', type: 'Full-time', period: 'Oct 2020 — Mar 2026 · 5 yrs 6 mos', desc: 'Led digital transformation as de facto CTO: GCP cloud architecture, ETL pipelines, process automation and data strategy for high-impact clients. Grew from Data Engineer to Head of department in 15 months.', tags: ['GCP', 'BigQuery', 'Python', 'ETL', 'Cloud Architecture', 'Leadership'], active: false },
         { role: 'Associate Consultant', company: 'Boston Consulting Group', type: 'Full-time', period: 'Sep 2018 — Oct 2020 · 2 yrs 2 mos', desc: 'Strategic consulting and Python backend development for major corporate projects in cross-functional teams solving complex business problems with technology.', tags: ['Python', 'Strategy', 'Backend', 'Consulting'], active: false },
       ],
@@ -176,6 +176,20 @@ export default function App() {
         </ul>
       </nav>
 
+      {/* MOBILE ACTIONS */}
+      <div className="mobile-actions">
+        <button className="btn-download" onClick={lang === 'es' ? generateCV : generateCVen}>
+          {t.nav.download}
+        </button>
+        <button
+          className="btn-lang"
+          onClick={() => setLang(lang === 'es' ? 'en' : 'es')}
+          aria-label="Toggle language"
+        >
+          {lang === 'es' ? 'EN' : 'ES'}
+        </button>
+      </div>
+
       {/* HERO */}
       <section className="hero">
         <div className="hero-content">
@@ -237,7 +251,11 @@ export default function App() {
             >
               <div className="timeline-header">
                 <span className="timeline-role">{exp.role}</span>
-                <span className="timeline-company">{exp.company}</span>
+                {exp.companyUrl ? (
+                  <a className="timeline-company" href={exp.companyUrl} target="_blank" rel="noopener noreferrer">{exp.company}</a>
+                ) : (
+                  <span className="timeline-company">{exp.company}</span>
+                )}
               </div>
               <div className="timeline-meta">
                 {exp.type} · {exp.period}

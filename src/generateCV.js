@@ -39,6 +39,7 @@ const LANG = {
       {
         role: 'Profesor ML / Deep Learning',
         company: 'CUNEF Universidad',
+        companyUrl: 'https://www.cunef.edu/en/faculty-and-research/sanchez-rueda-oscar/',
         period: 'Jun 2025 - Presente',
         color: COLORS.cunef,
         desc: 'Dise\u00f1o e impartici\u00f3n de programas formativos de Machine Learning y Deep Learning combinando teor\u00eda con aplicaci\u00f3n en industria.',
@@ -89,6 +90,7 @@ const LANG = {
       {
         role: 'ML / Deep Learning Professor',
         company: 'CUNEF Universidad',
+        companyUrl: 'https://www.cunef.edu/en/faculty-and-research/sanchez-rueda-oscar/',
         period: 'Jun 2025 - Present',
         color: COLORS.cunef,
         desc: 'Designing and delivering Machine Learning and Deep Learning curricula, bridging academic theory with real-world industry applications.',
@@ -289,6 +291,13 @@ function drawMain(doc, lang) {
     doc.setFontSize(9);
     doc.setTextColor(...job.color);
     doc.text(job.company, x + 6, y);
+    if (job.companyUrl) {
+      const compW = doc.getTextWidth(job.company);
+      doc.setDrawColor(...job.color);
+      doc.setLineWidth(0.2);
+      doc.line(x + 6, y + 1, x + 6 + compW, y + 1);
+      doc.link(x + 6, y - 3, compW, 5, { url: job.companyUrl });
+    }
     y += 4.5;
 
     doc.setFont('helvetica', 'normal');
