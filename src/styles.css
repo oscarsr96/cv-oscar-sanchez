@@ -87,6 +87,8 @@ a:hover {
   font-size: 20px;
   color: var(--color-on-surface);
   letter-spacing: -0.02em;
+  text-decoration: none;
+  cursor: pointer;
 }
 
 .nav-links {

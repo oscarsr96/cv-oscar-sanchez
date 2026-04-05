@@ -142,7 +142,17 @@ export default function App() {
     <div ref={rootRef}>
       {/* NAV */}
       <nav className="nav">
-        <span className="nav-logo">Óscar S.R.</span>
+        <a
+          className="nav-logo"
+          href="#"
+          onClick={(e) => {
+            e.preventDefault();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            history.replaceState(null, '', window.location.pathname);
+          }}
+        >
+          Óscar S.R.
+        </a>
         <ul className="nav-links">
           <li><a href="#about">{t.nav.about}</a></li>
           <li><a href="#experience">{t.nav.experience}</a></li>
