@@ -245,7 +245,24 @@ function drawMain(doc, lang) {
   doc.setFontSize(10);
   doc.setTextColor(...COLORS.muted);
   doc.text('Head of Data / Cloud / AI  |  ML Professor  |  Telecom Engineer', x, y);
-  y += 5;
+  y += 6;
+
+  // CV Web link — prominent, right below subtitle
+  const cvUrl = 'https://cv-oscar-sanchez.vercel.app';
+  const cvLabel = lang === 'en' ? 'Web CV: ' : 'CV Web: ';
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(9);
+  doc.setTextColor(...COLORS.primary);
+  doc.text(cvLabel, x, y);
+  const labelW = doc.getTextWidth(cvLabel);
+  doc.setFont('helvetica', 'normal');
+  doc.text(cvUrl, x + labelW, y);
+  const totalW = labelW + doc.getTextWidth(cvUrl);
+  doc.setDrawColor(...COLORS.primary);
+  doc.setLineWidth(0.25);
+  doc.line(x, y + 1.2, x + totalW, y + 1.2);
+  doc.link(x, y - 3, totalW, 5, { url: cvUrl });
+  y += 7;
 
   doc.setFillColor(...COLORS.primary);
   doc.rect(x, y, maxW, 0.6, 'F');
@@ -359,8 +376,7 @@ async function buildCV(lang) {
   if (!cachedPhoto) cachedPhoto = await loadImageAsBase64('/foto.png');
   const photoBase64 = cachedPhoto;
   drawSidebar(doc, photoBase64, lang);
-  const endY = drawMain(doc, lang);
-  addFooter(doc, endY + 3, lang);
+  drawMain(doc, lang);
   doc.save(LANG[lang].filename);
 }
 
