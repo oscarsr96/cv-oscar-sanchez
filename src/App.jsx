@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { generateCV, generateCVen } from './generateCV';
 
 function useScrollReveal() {
@@ -19,99 +19,124 @@ function useScrollReveal() {
   return ref;
 }
 
-const experience = [
-  {
-    role: 'TFM Director',
-    company: 'UNIR',
-    type: 'Part-time',
-    period: 'Mar 2026 — Presente',
-    desc: 'Dirijo y evalúo Trabajos Fin de Máster en programas de Inteligencia Artificial, guiando a alumnos en sus proyectos de investigación aplicada.',
-    tags: ['AI Research', 'Mentoring', 'Academic Review'],
-    active: true,
+const i18n = {
+  es: {
+    nav: { about: 'Sobre mí', experience: 'Experiencia', skills: 'Skills', education: 'Formación', projects: 'Proyectos', download: 'Descargar CV' },
+    hero: {
+      tagline: 'Ingeniero de Telecomunicaciones reconvertido en líder de Data, Cloud e IA. Construyo sistemas inteligentes y formo a la próxima generación de ingenieros.',
+      badges: ['Madrid, Spain', 'Profesor CUNEF', 'Ex-Head Data/Cloud/AI', 'Ex-BCG', 'Máster IA — UNIR', 'Telecom Engineer — UPM'],
+      cta: 'Ver trayectoria',
+    },
+    about: {
+      label: 'Sobre mí',
+      title: 'De las Telecomunicaciones a la IA',
+      p1: <>Con <strong>+7 años de experiencia</strong> en tecnología, he transitado desde la consultoría estratégica en <strong>BCG</strong> hasta liderar equipos de datos y cloud en <strong>Ego Cogito</strong>, donde crecí de Data Engineer a Head del departamento en solo 15 meses.</>,
+      p2: <>Hoy compagino la <strong>docencia en CUNEF</strong> (Machine Learning &amp; Deep Learning) con la <strong>dirección de TFMs en UNIR</strong> y el desarrollo de proyectos propios que combinan IA, cloud y producto. Cofundador de <strong>CDE Vallekas Basket</strong>, donde además he construido una plataforma educativa completa con tutor virtual IA.</>,
+      stats: [
+        { number: '+7', label: 'Años exp.' },
+        { number: '3', label: 'Empresas' },
+        { number: '2', label: 'Roles académicos' },
+        { number: 'C1', label: 'Cambridge' },
+      ],
+    },
+    experience: {
+      label: 'Experiencia',
+      title: 'Trayectoria profesional',
+      items: [
+        { role: 'TFM Director', company: 'UNIR', type: 'Part-time', period: 'Mar 2026 — Presente', desc: 'Dirijo y evalúo Trabajos Fin de Máster en programas de Inteligencia Artificial, guiando a alumnos en sus proyectos de investigación aplicada.', tags: ['AI Research', 'Mentoring', 'Academic Review'], active: true },
+        { role: 'ML/DL Professor', company: 'CUNEF Universidad', type: 'Part-time', period: 'Jun 2025 — Presente', desc: 'Profesor de Machine Learning y Deep Learning en una de las universidades de negocios más prestigiosas de Madrid. Diseño programas formativos que combinan teoría con aplicación real en industria.', tags: ['Machine Learning', 'Deep Learning', 'Teaching', 'Python'], active: true },
+        { role: 'Head of Data / Cloud / AI', company: 'Ego Cogito', type: 'Full-time', period: 'Oct 2020 — Mar 2026 · 5 años 6 meses', desc: 'Lideré la transformación digital como CTO de facto: arquitectura cloud en GCP, pipelines ETL, automatización de procesos y estrategia de datos para clientes de alto impacto. Crecimiento desde Data Engineer a Head del departamento en 15 meses.', tags: ['GCP', 'BigQuery', 'Python', 'ETL', 'Cloud Architecture', 'Leadership'], active: false },
+        { role: 'Associate Consultant', company: 'Boston Consulting Group', type: 'Full-time', period: 'Sep 2018 — Oct 2020 · 2 años 2 meses', desc: 'Consultoría estratégica y desarrollo backend en Python para proyectos de grandes empresas. Participación en equipos multidisciplinares resolviendo problemas complejos de negocio con tecnología.', tags: ['Python', 'Strategy', 'Backend', 'Consulting'], active: false },
+      ],
+    },
+    skills: {
+      label: 'Skills',
+      title: 'Stack tecnológico',
+    },
+    education: {
+      label: 'Formación',
+      title: 'Educación y certificaciones',
+      items: [
+        { degree: 'Máster en Inteligencia Artificial', school: 'UNIR', year: '2023 — 2024' },
+        { degree: 'Ingeniería de Telecomunicaciones', school: 'UPM', year: '2014 — 2018' },
+        { degree: 'Certificate in Advanced English (C1)', school: 'Cambridge', year: '2019' },
+      ],
+    },
+    projects: {
+      label: 'Proyectos',
+      title: 'Lo que construyo',
+      items: [
+        { title: 'VKB Academy', desc: 'Plataforma educativa completa (LMS) para un club de baloncesto: cursos, exámenes, certificados, tutor IA, gamificación. NestJS + React + Prisma + PostgreSQL.' },
+        { title: 'FBM Designaciones', desc: 'Sistema de asignación automática de árbitros con solver greedy, exportación a Excel/PDF y calculadora de rutas. Next.js + TypeScript.' },
+        { title: 'Sites Platform', desc: 'Infraestructura propietaria de generación y distribución de contenido a escala. Múltiples verticales, renderizado servidor, inteligencia artificial generativa y sistema de monetización integrado.' },
+      ],
+    },
   },
-  {
-    role: 'ML/DL Professor',
-    company: 'CUNEF Universidad',
-    type: 'Part-time',
-    period: 'Jun 2025 — Presente',
-    desc: 'Profesor de Machine Learning y Deep Learning en una de las universidades de negocios más prestigiosas de Madrid. Diseño programas formativos que combinan teoría con aplicación real en industria.',
-    tags: ['Machine Learning', 'Deep Learning', 'Teaching', 'Python'],
-    active: true,
+  en: {
+    nav: { about: 'About', experience: 'Experience', skills: 'Skills', education: 'Education', projects: 'Projects', download: 'Download CV' },
+    hero: {
+      tagline: 'Telecom Engineer turned Data, Cloud & AI leader. I build intelligent systems and train the next generation of engineers.',
+      badges: ['Madrid, Spain', 'CUNEF Professor', 'Ex-Head Data/Cloud/AI', 'Ex-BCG', 'MSc AI — UNIR', 'Telecom Engineer — UPM'],
+      cta: 'See my journey',
+    },
+    about: {
+      label: 'About me',
+      title: 'From Telecom to AI',
+      p1: <>With <strong>7+ years of experience</strong> in technology, I transitioned from strategic consulting at <strong>BCG</strong> to leading data and cloud teams at <strong>Ego Cogito</strong>, where I grew from Data Engineer to Head of department in just 15 months.</>,
+      p2: <>Today I combine <strong>teaching at CUNEF</strong> (Machine Learning &amp; Deep Learning) with <strong>supervising MSc theses at UNIR</strong> and developing my own projects that blend AI, cloud and product. Co-founder of <strong>CDE Vallekas Basket</strong>, where I also built a full educational platform with an AI virtual tutor.</>,
+      stats: [
+        { number: '+7', label: 'Years exp.' },
+        { number: '3', label: 'Companies' },
+        { number: '2', label: 'Academic roles' },
+        { number: 'C1', label: 'Cambridge' },
+      ],
+    },
+    experience: {
+      label: 'Experience',
+      title: 'Professional journey',
+      items: [
+        { role: 'MSc Thesis Director', company: 'UNIR', type: 'Part-time', period: 'Mar 2026 — Present', desc: 'Supervising and evaluating Master\'s theses in Artificial Intelligence programs, guiding students through applied research projects.', tags: ['AI Research', 'Mentoring', 'Academic Review'], active: true },
+        { role: 'ML/DL Professor', company: 'CUNEF Universidad', type: 'Part-time', period: 'Jun 2025 — Present', desc: 'Machine Learning and Deep Learning professor at one of Madrid\'s most prestigious business universities. Designing curricula that bridge theory with real industry applications.', tags: ['Machine Learning', 'Deep Learning', 'Teaching', 'Python'], active: true },
+        { role: 'Head of Data / Cloud / AI', company: 'Ego Cogito', type: 'Full-time', period: 'Oct 2020 — Mar 2026 · 5 yrs 6 mos', desc: 'Led digital transformation as de facto CTO: GCP cloud architecture, ETL pipelines, process automation and data strategy for high-impact clients. Grew from Data Engineer to Head of department in 15 months.', tags: ['GCP', 'BigQuery', 'Python', 'ETL', 'Cloud Architecture', 'Leadership'], active: false },
+        { role: 'Associate Consultant', company: 'Boston Consulting Group', type: 'Full-time', period: 'Sep 2018 — Oct 2020 · 2 yrs 2 mos', desc: 'Strategic consulting and Python backend development for major corporate projects in cross-functional teams solving complex business problems with technology.', tags: ['Python', 'Strategy', 'Backend', 'Consulting'], active: false },
+      ],
+    },
+    skills: {
+      label: 'Skills',
+      title: 'Tech stack',
+    },
+    education: {
+      label: 'Education',
+      title: 'Education & certifications',
+      items: [
+        { degree: 'MSc in Artificial Intelligence', school: 'UNIR', year: '2023 — 2024' },
+        { degree: 'BSc in Telecom Engineering', school: 'UPM', year: '2014 — 2018' },
+        { degree: 'Certificate in Advanced English (C1)', school: 'Cambridge', year: '2019' },
+      ],
+    },
+    projects: {
+      label: 'Projects',
+      title: 'What I build',
+      items: [
+        { title: 'VKB Academy', desc: 'Full-featured LMS for a basketball club: courses, exams, certificates, AI tutor, gamification. NestJS + React + Prisma + PostgreSQL.' },
+        { title: 'FBM Designaciones', desc: 'Automated referee assignment system with greedy solver, Excel/PDF export and route calculator. Next.js + TypeScript.' },
+        { title: 'Sites Platform', desc: 'Proprietary content generation and distribution infrastructure at scale. Multiple verticals, server rendering, generative AI and integrated monetization.' },
+      ],
+    },
   },
-  {
-    role: 'Head of Data / Cloud / AI',
-    company: 'Ego Cogito',
-    type: 'Full-time',
-    period: 'Oct 2020 — Mar 2026 · 5 años 6 meses',
-    desc: 'Lideré la transformación digital como CTO de facto: arquitectura cloud en GCP, pipelines ETL, automatización de procesos y estrategia de datos para clientes de alto impacto. Crecimiento desde Data Engineer a Head del departamento en 15 meses.',
-    tags: ['GCP', 'BigQuery', 'Python', 'ETL', 'Cloud Architecture', 'Leadership'],
-    active: false,
-  },
-  {
-    role: 'Associate Consultant',
-    company: 'Boston Consulting Group',
-    type: 'Full-time',
-    period: 'Sep 2018 — Oct 2020 · 2 años 2 meses',
-    desc: 'Consultoría estratégica y desarrollo backend en Python para proyectos de grandes empresas. Participación en equipos multidisciplinares resolviendo problemas complejos de negocio con tecnología.',
-    tags: ['Python', 'Strategy', 'Backend', 'Consulting'],
-    active: false,
-  },
-];
+};
 
-const skills = [
-  {
-    title: 'Cloud & Infrastructure',
-    items: ['Google Cloud Platform', 'AWS', 'Docker', 'CI/CD', 'Cloud Functions', 'Pub/Sub'],
-  },
-  {
-    title: 'AI & Machine Learning',
-    items: ['Deep Learning', 'NLP', 'Computer Vision', 'TensorFlow', 'PyTorch', 'LLMs'],
-  },
-  {
-    title: 'Data Engineering',
-    items: ['BigQuery', 'ETL Pipelines', 'PostgreSQL', 'Redis', 'Prisma', 'Data Modeling'],
-  },
-  {
-    title: 'Development',
-    items: ['Python', 'TypeScript', 'React', 'Node.js', 'NestJS', 'Next.js'],
-  },
-];
-
-const education = [
-  {
-    degree: 'Máster en Inteligencia Artificial',
-    school: 'UNIR',
-    year: '2023 — 2024',
-  },
-  {
-    degree: 'Ingeniería de Telecomunicaciones',
-    school: 'UPM',
-    year: '2014 — 2018',
-  },
-  {
-    degree: 'Certificate in Advanced English (C1)',
-    school: 'Cambridge',
-    year: '2019',
-  },
-];
-
-const projects = [
-  {
-    title: 'VKB Academy',
-    desc: 'Plataforma educativa completa (LMS) para un club de baloncesto: cursos, exámenes, certificados, tutor IA, gamificación. NestJS + React + Prisma + PostgreSQL.',
-  },
-  {
-    title: 'FBM Designaciones',
-    desc: 'Sistema de asignación automática de árbitros con solver greedy, exportación a Excel/PDF y calculadora de rutas. Next.js + TypeScript.',
-  },
-  {
-    title: 'Sites Platform',
-    desc: 'Infraestructura propietaria de generación y distribución de contenido a escala. Múltiples verticales, renderizado servidor, inteligencia artificial generativa y sistema de monetización integrado.',
-  },
+const skillCategories = [
+  { title: 'Cloud & Infrastructure', items: ['Google Cloud Platform', 'AWS', 'Docker', 'CI/CD', 'Cloud Functions', 'Pub/Sub'] },
+  { title: 'AI & Machine Learning', items: ['Deep Learning', 'NLP', 'Computer Vision', 'TensorFlow', 'PyTorch', 'LLMs'] },
+  { title: 'Data Engineering', items: ['BigQuery', 'ETL Pipelines', 'PostgreSQL', 'Redis', 'Prisma', 'Data Modeling'] },
+  { title: 'Development', items: ['Python', 'TypeScript', 'React', 'Node.js', 'NestJS', 'Next.js'] },
 ];
 
 export default function App() {
   const rootRef = useScrollReveal();
+  const [lang, setLang] = useState('es');
+  const t = i18n[lang];
 
   return (
     <div ref={rootRef}>
@@ -119,13 +144,25 @@ export default function App() {
       <nav className="nav">
         <span className="nav-logo">Óscar S.R.</span>
         <ul className="nav-links">
-          <li><a href="#about">Sobre mí</a></li>
-          <li><a href="#experience">Experiencia</a></li>
-          <li><a href="#skills">Skills</a></li>
-          <li><a href="#education">Formación</a></li>
-          <li><a href="#projects">Proyectos</a></li>
-          <li><button className="btn-download" onClick={generateCV}>Descargar CV</button></li>
-          <li><button className="btn-download btn-download-en" onClick={generateCVen}>Get CV</button></li>
+          <li><a href="#about">{t.nav.about}</a></li>
+          <li><a href="#experience">{t.nav.experience}</a></li>
+          <li><a href="#skills">{t.nav.skills}</a></li>
+          <li><a href="#education">{t.nav.education}</a></li>
+          <li><a href="#projects">{t.nav.projects}</a></li>
+          <li>
+            <button className="btn-download" onClick={lang === 'es' ? generateCV : generateCVen}>
+              {t.nav.download}
+            </button>
+          </li>
+          <li>
+            <button
+              className="btn-lang"
+              onClick={() => setLang(lang === 'es' ? 'en' : 'es')}
+              aria-label="Toggle language"
+            >
+              {lang === 'es' ? 'EN' : 'ES'}
+            </button>
+          </li>
         </ul>
       </nav>
 
@@ -134,17 +171,9 @@ export default function App() {
         <div className="hero-content">
           <img src="/foto.png" alt="Óscar Sánchez Rueda" className="hero-avatar" width={140} height={140} />
           <h1 className="hero-name">Óscar Sánchez Rueda</h1>
-          <p className="hero-tagline">
-            Ingeniero de Telecomunicaciones reconvertido en líder de Data, Cloud e IA.
-            Construyo sistemas inteligentes y formo a la próxima generación de ingenieros.
-          </p>
+          <p className="hero-tagline">{t.hero.tagline}</p>
           <div className="hero-badges">
-            <span className="badge">Madrid, Spain</span>
-            <span className="badge">Profesor CUNEF</span>
-            <span className="badge">Ex-Head Data/Cloud/AI</span>
-            <span className="badge">Ex-BCG</span>
-            <span className="badge">Máster IA — UNIR</span>
-            <span className="badge">Telecom Engineer — UPM</span>
+            {t.hero.badges.map((b) => <span className="badge" key={b}>{b}</span>)}
           </div>
           <div className="hero-cta">
             <a
@@ -156,7 +185,7 @@ export default function App() {
               LinkedIn
             </a>
             <a href="#experience" className="btn btn-outline">
-              Ver trayectoria
+              {t.hero.cta}
             </a>
           </div>
         </div>
@@ -165,41 +194,21 @@ export default function App() {
       {/* ABOUT */}
       <section id="about">
         <div className="fade-in">
-          <span className="section-label">Sobre mí</span>
-          <h2 className="section-title">De las Telecomunicaciones a la IA</h2>
+          <span className="section-label">{t.about.label}</span>
+          <h2 className="section-title">{t.about.title}</h2>
         </div>
         <div className="about-grid">
           <div className="about-text fade-in">
-            <p>
-              Con <strong>+7 años de experiencia</strong> en tecnología, he transitado desde la
-              consultoría estratégica en <strong>BCG</strong> hasta liderar equipos de datos y
-              cloud en <strong>Ego Cogito</strong>, donde crecí de Data Engineer a Head del
-              departamento en solo 15 meses.
-            </p>
-            <p>
-              Hoy compagino la <strong>docencia en CUNEF</strong> (Machine Learning & Deep Learning)
-              con la <strong>dirección de TFMs en UNIR</strong> y el desarrollo de proyectos propios
-              que combinan IA, cloud y producto. Cofundador de <strong>CDE Vallekas Basket</strong>,
-              donde además he construido una plataforma educativa completa con tutor virtual IA.
-            </p>
+            <p>{t.about.p1}</p>
+            <p>{t.about.p2}</p>
           </div>
           <div className="about-stats fade-in">
-            <div className="stat-card">
-              <div className="stat-number">+7</div>
-              <div className="stat-label">Años exp.</div>
-            </div>
-            <div className="stat-card">
-              <div className="stat-number">3</div>
-              <div className="stat-label">Empresas</div>
-            </div>
-            <div className="stat-card">
-              <div className="stat-number">2</div>
-              <div className="stat-label">Roles académicos</div>
-            </div>
-            <div className="stat-card">
-              <div className="stat-number">C1</div>
-              <div className="stat-label">Cambridge</div>
-            </div>
+            {t.about.stats.map((s) => (
+              <div className="stat-card" key={s.label}>
+                <div className="stat-number">{s.number}</div>
+                <div className="stat-label">{s.label}</div>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -207,11 +216,11 @@ export default function App() {
       {/* EXPERIENCE */}
       <section id="experience">
         <div className="fade-in">
-          <span className="section-label">Experiencia</span>
-          <h2 className="section-title">Trayectoria profesional</h2>
+          <span className="section-label">{t.experience.label}</span>
+          <h2 className="section-title">{t.experience.title}</h2>
         </div>
         <div className="timeline">
-          {experience.map((exp, i) => (
+          {t.experience.items.map((exp, i) => (
             <div
               className={`timeline-item fade-in${exp.active ? ' timeline-item--active' : ''}`}
               key={i}
@@ -237,11 +246,11 @@ export default function App() {
       {/* SKILLS */}
       <section id="skills">
         <div className="fade-in">
-          <span className="section-label">Skills</span>
-          <h2 className="section-title">Stack tecnológico</h2>
+          <span className="section-label">{t.skills.label}</span>
+          <h2 className="section-title">{t.skills.title}</h2>
         </div>
         <div className="skills-grid">
-          {skills.map((cat, i) => (
+          {skillCategories.map((cat, i) => (
             <div className="skill-category fade-in" key={i}>
               <div className="skill-cat-title">{cat.title}</div>
               <div className="skill-list">
@@ -257,11 +266,11 @@ export default function App() {
       {/* EDUCATION */}
       <section id="education">
         <div className="fade-in">
-          <span className="section-label">Formación</span>
-          <h2 className="section-title">Educación y certificaciones</h2>
+          <span className="section-label">{t.education.label}</span>
+          <h2 className="section-title">{t.education.title}</h2>
         </div>
         <div className="edu-grid">
-          {education.map((edu, i) => (
+          {t.education.items.map((edu, i) => (
             <div className="edu-card fade-in" key={i}>
               <div className="edu-info">
                 <div className="edu-degree">{edu.degree}</div>
@@ -276,11 +285,11 @@ export default function App() {
       {/* PROJECTS */}
       <section id="projects">
         <div className="fade-in">
-          <span className="section-label">Proyectos</span>
-          <h2 className="section-title">Lo que construyo</h2>
+          <span className="section-label">{t.projects.label}</span>
+          <h2 className="section-title">{t.projects.title}</h2>
         </div>
         <div className="projects-grid">
-          {projects.map((p, i) => (
+          {t.projects.items.map((p, i) => (
             <div className="project-card fade-in" key={i}>
               <div className="project-title">{p.title}</div>
               <p className="project-desc">{p.desc}</p>
