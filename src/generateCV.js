@@ -152,24 +152,24 @@ function drawSidebar(doc, photoBase64, lang) {
   // Contact
   sidebarSection(doc, t.contact, y);
   y += 7;
-  doc.setFontSize(7.5);
+  doc.setFontSize(8.5);
   doc.setFont('helvetica', 'normal');
   doc.setTextColor(...COLORS.muted);
   doc.text('Madrid, Spain', 12, y);
-  y += 5;
+  y += 5.5;
   doc.text('linkedin.com/in/oscar-', 12, y);
-  y += 4;
+  y += 4.5;
   doc.text('sanchez-rueda', 12, y);
   y += 10;
 
   // Languages
   sidebarSection(doc, t.languages, y);
   y += 7;
-  doc.setFontSize(7.5);
+  doc.setFontSize(8.5);
   doc.setFont('helvetica', 'normal');
   doc.setTextColor(...COLORS.sidebarText);
   doc.text(t.lang1, 12, y);
-  y += 5;
+  y += 5.5;
   doc.text(t.lang2, 12, y);
   y += 10;
 
@@ -186,16 +186,16 @@ function drawSidebar(doc, photoBase64, lang) {
 
   skillGroups.forEach((g) => {
     doc.setFont('helvetica', 'bold');
-    doc.setFontSize(7);
+    doc.setFontSize(8);
     doc.setTextColor(...COLORS.primary);
     doc.text(g.label, 12, y);
-    y += 4;
+    y += 4.5;
     doc.setFont('helvetica', 'normal');
-    doc.setFontSize(7);
+    doc.setFontSize(8);
     doc.setTextColor(...COLORS.sidebarText);
     const lines = doc.splitTextToSize(g.items, W - 24);
     doc.text(lines, 12, y);
-    y += lines.length * 3.5 + 3;
+    y += lines.length * 4 + 3;
   });
 
   y += 3;
@@ -206,17 +206,17 @@ function drawSidebar(doc, photoBase64, lang) {
 
   t.edu.forEach((e) => {
     doc.setFont('helvetica', 'bold');
-    doc.setFontSize(7.5);
+    doc.setFontSize(8.5);
     doc.setTextColor(...COLORS.text);
     doc.text(e.degree, 12, y);
-    y += 4;
+    y += 4.5;
     doc.setFont('helvetica', 'normal');
-    doc.setFontSize(7);
+    doc.setFontSize(8);
     doc.setTextColor(...e.color);
     doc.text(e.school, 12, y);
     doc.setTextColor(...COLORS.muted);
     doc.text(` | ${e.year}`, 12 + doc.getTextWidth(e.school), y);
-    y += 6;
+    y += 7;
   });
 }
 
@@ -253,78 +253,85 @@ function drawMain(doc, lang) {
 
   // Experience
   doc.setFont('helvetica', 'bold');
-  doc.setFontSize(11);
+  doc.setFontSize(12);
   doc.setTextColor(...COLORS.primary);
   doc.text(t.expTitle, x, y);
-  y += 8;
+  y += 9;
 
   t.jobs.forEach((job) => {
     doc.setFillColor(...job.color);
     doc.circle(x + 1.5, y - 1, 1.2, 'F');
 
     doc.setFont('helvetica', 'bold');
-    doc.setFontSize(9.5);
+    doc.setFontSize(10.5);
     doc.setTextColor(...COLORS.text);
     doc.text(job.role, x + 6, y);
+    y += 5;
+
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(9);
+    doc.setTextColor(...job.color);
+    doc.text(job.company, x + 6, y);
     y += 4.5;
 
     doc.setFont('helvetica', 'normal');
-    doc.setFontSize(8.5);
-    doc.setTextColor(...job.color);
-    doc.text(job.company, x + 6, y);
-    y += 4;
-
-    doc.setFont('helvetica', 'normal');
-    doc.setFontSize(7);
+    doc.setFontSize(8);
     doc.setTextColor(...COLORS.muted);
     doc.text(job.period, x + 6, y);
-    y += 5;
+    y += 5.5;
 
-    doc.setFontSize(8);
+    doc.setFontSize(9);
     doc.setTextColor(70, 70, 85);
     const lines = doc.splitTextToSize(job.desc, maxW - 8);
     doc.text(lines, x + 6, y);
-    y += lines.length * 3.8 + 6;
+    y += lines.length * 4.2 + 6;
   });
 
   y += 2;
 
   // Projects
   doc.setFont('helvetica', 'bold');
-  doc.setFontSize(11);
+  doc.setFontSize(12);
   doc.setTextColor(...COLORS.primary);
   doc.text(t.projTitle, x, y);
-  y += 8;
+  y += 9;
 
   t.projects.forEach((p) => {
     doc.setFont('helvetica', 'bold');
-    doc.setFontSize(9);
+    doc.setFontSize(10);
     doc.setTextColor(...COLORS.text);
     doc.text(p.name, x + 2, y);
-    y += 4.5;
+    y += 5;
     doc.setFont('helvetica', 'normal');
-    doc.setFontSize(7.5);
+    doc.setFontSize(8.5);
     doc.setTextColor(...COLORS.muted);
     const lines = doc.splitTextToSize(p.desc, maxW - 6);
     doc.text(lines, x + 2, y);
-    y += lines.length * 3.5 + 5;
+    y += lines.length * 4 + 5;
   });
 
   return y;
 }
 
-function addFooter(doc, y) {
+function addFooter(doc, y, lang) {
   const url = 'https://cv-oscar-sanchez.vercel.app';
+  const label = lang === 'en' ? 'Web CV' : 'CV Web';
   const x = 78;
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(9);
+  doc.setTextColor(...COLORS.primary);
+  const labelW = doc.getTextWidth(label);
+  doc.text(label, x + 2, y);
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(8);
-  doc.setTextColor(...COLORS.primary);
-  const linkW = doc.getTextWidth(url);
-  doc.text(url, x + 2, y);
+  const urlText = '  ' + url;
+  doc.setTextColor(...COLORS.muted);
+  doc.text(urlText, x + 2 + labelW, y);
+  const totalW = labelW + doc.getTextWidth(urlText);
   doc.setDrawColor(...COLORS.primary);
   doc.setLineWidth(0.2);
-  doc.line(x + 2, y + 1, x + 2 + linkW, y + 1);
-  doc.link(x + 2, y - 3, linkW, 5, { url });
+  doc.line(x + 2, y + 1, x + 2 + totalW, y + 1);
+  doc.link(x + 2, y - 3, totalW, 5, { url });
 }
 
 function loadImageAsBase64(url) {
@@ -353,7 +360,7 @@ async function buildCV(lang) {
   const photoBase64 = cachedPhoto;
   drawSidebar(doc, photoBase64, lang);
   const endY = drawMain(doc, lang);
-  addFooter(doc, endY + 3);
+  addFooter(doc, endY + 3, lang);
   doc.save(LANG[lang].filename);
 }
 

@@ -117,7 +117,7 @@ export default function App() {
     <div ref={rootRef}>
       {/* NAV */}
       <nav className="nav">
-        <span className="nav-logo">[ OS ]</span>
+        <span className="nav-logo">Óscar S.R.</span>
         <ul className="nav-links">
           <li><a href="#about">Sobre mí</a></li>
           <li><a href="#experience">Experiencia</a></li>
@@ -132,7 +132,7 @@ export default function App() {
       {/* HERO */}
       <section className="hero">
         <div className="hero-content">
-          <img src="/foto.png" alt="Óscar Sánchez Rueda" className="hero-avatar" width={120} height={120} />
+          <img src="/foto.png" alt="Óscar Sánchez Rueda" className="hero-avatar" width={140} height={140} />
           <h1 className="hero-name">Óscar Sánchez Rueda</h1>
           <p className="hero-tagline">
             Ingeniero de Telecomunicaciones reconvertido en líder de Data, Cloud e IA.
