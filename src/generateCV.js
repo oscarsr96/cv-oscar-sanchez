@@ -17,106 +17,172 @@ const COLORS = {
 
 const LANG = {
   es: {
-    contact: 'CONTACTO',
-    languages: 'IDIOMAS',
-    lang1: 'Espa\u00f1ol \u2014 Nativo',
-    lang2: 'Ingl\u00e9s \u2014 C1 Cambridge',
-    education: 'FORMACI\u00d3N',
+    contact: "CONTACTO",
+    languages: "IDIOMAS",
+    lang1: "Espa\u00f1ol \u2014 Nativo",
+    lang2: "Ingl\u00e9s \u2014 C1 Cambridge",
+    education: "FORMACI\u00d3N",
     edu: [
-      { degree: 'M\u00e1ster IA', school: 'UNIR', year: '2023-2024', color: COLORS.unir },
-      { degree: 'Ing. Telecomunicaciones', school: 'UPM', year: '2014-2018', color: COLORS.upm },
-      { degree: 'C1 Advanced', school: 'Cambridge', year: '2019', color: COLORS.cambridge },
+      {
+        degree: "M\u00e1ster IA",
+        school: "UNIR",
+        year: "2023-2024",
+        color: COLORS.unir,
+      },
+      {
+        degree: "Ing. Telecomunicaciones",
+        school: "UPM",
+        year: "2014-2018",
+        color: COLORS.upm,
+      },
+      {
+        degree: "C1 Advanced",
+        school: "Cambridge",
+        year: "2019",
+        color: COLORS.cambridge,
+      },
     ],
-    expTitle: 'EXPERIENCIA',
+    expTitle: "EXPERIENCIA",
     jobs: [
       {
-        role: 'TFM Director',
-        company: 'UNIR',
-        period: 'Mar 2026 - Presente',
+        role: "TFM Director",
+        company: "UNIR",
+        period: "Mar 2026 - Presente",
         color: COLORS.unir,
-        desc: 'Direcci\u00f3n y evaluaci\u00f3n de Trabajos Fin de M\u00e1ster en programas de Inteligencia Artificial.',
+        desc: "Direcci\u00f3n y evaluaci\u00f3n de Trabajos Fin de M\u00e1ster en programas de Inteligencia Artificial.",
       },
       {
-        role: 'Profesor ML / Deep Learning',
-        company: 'CUNEF Universidad',
-        companyUrl: 'https://www.cunef.edu/en/faculty-and-research/sanchez-rueda-oscar/',
-        period: 'Jun 2025 - Presente',
+        role: "Profesor ML / Deep Learning",
+        company: "CUNEF Universidad",
+        companyUrl:
+          "https://www.cunef.edu/en/faculty-and-research/sanchez-rueda-oscar/",
+        period: "Jun 2025 - Presente",
         color: COLORS.cunef,
-        desc: 'Dise\u00f1o e impartici\u00f3n de programas formativos de Machine Learning y Deep Learning combinando teor\u00eda con aplicaci\u00f3n en industria.',
+        desc: "Dise\u00f1o e impartici\u00f3n de programas formativos de Machine Learning y Deep Learning combinando teor\u00eda con aplicaci\u00f3n en industria.",
       },
       {
-        role: 'Head of Data / Cloud / AI',
-        company: 'Ego Cogito',
-        period: 'Oct 2020 - Mar 2026 \u00b7 5 a\u00f1os 6 meses',
+        role: "Head of Data / Cloud / AI",
+        company: "Ego Cogito",
+        period: "Oct 2020 - Mar 2026 \u00b7 5 a\u00f1os 6 meses",
         color: COLORS.ego,
-        desc: 'Liderazgo de transformaci\u00f3n digital como CTO de facto: arquitectura cloud GCP, pipelines ETL, automatizaci\u00f3n y estrategia de datos. Crecimiento de Data Engineer a Head en 15 meses.',
+        desc: "Liderazgo de transformaci\u00f3n digital como CTO de facto: arquitectura cloud GCP, pipelines ETL, automatizaci\u00f3n y estrategia de datos. Crecimiento de Data Engineer a Head en 15 meses.",
       },
       {
-        role: 'Associate Consultant',
-        company: 'Boston Consulting Group (BCG)',
-        period: 'Sep 2018 - Oct 2020 \u00b7 2 a\u00f1os 2 meses',
+        role: "Associate Consultant",
+        company: "Boston Consulting Group (BCG)",
+        period: "Sep 2018 - Oct 2020 \u00b7 2 a\u00f1os 2 meses",
         color: COLORS.bcg,
-        desc: 'Consultor\u00eda estrat\u00e9gica y desarrollo backend Python para proyectos de grandes corporaciones en equipos multidisciplinares.',
+        desc: "Consultor\u00eda estrat\u00e9gica y desarrollo backend Python para proyectos de grandes corporaciones en equipos multidisciplinares.",
       },
     ],
-    projTitle: 'PROYECTOS',
+    projTitle: "PROYECTOS",
     projects: [
-      { name: 'VKB Academy', desc: 'Plataforma educativa completa (LMS) para club de baloncesto: cursos, ex\u00e1menes, certificados, tutor IA, gamificaci\u00f3n.' },
-      { name: 'FBM Designaciones', desc: 'Sistema de asignaci\u00f3n autom\u00e1tica de \u00e1rbitros con solver greedy, exportaci\u00f3n Excel/PDF y calculadora de rutas.' },
-      { name: 'Sites Platform', desc: 'Infraestructura propietaria de generaci\u00f3n y distribuci\u00f3n de contenido a escala con IA generativa y monetizaci\u00f3n integrada.' },
+      {
+        name: "VKB Academy",
+        desc: "Plataforma educativa completa (LMS) para club de baloncesto: cursos, ex\u00e1menes, certificados, tutor IA, gamificaci\u00f3n.",
+      },
+      {
+        name: "FBM Designaciones",
+        desc: "Sistema de asignaci\u00f3n autom\u00e1tica de \u00e1rbitros con solver greedy, exportaci\u00f3n Excel/PDF y calculadora de rutas.",
+      },
+      {
+        name: "Sites Platform",
+        desc: "Infraestructura propietaria de generaci\u00f3n y distribuci\u00f3n de contenido a escala con IA generativa y monetizaci\u00f3n integrada.",
+      },
+      {
+        name: "TFE Director Toolkit",
+        desc: "Toolkit interactivo para direcci\u00f3n de TFMs en M\u00e1ster de IA (UNIR): r\u00fabricas, gu\u00edas e instrucciones.",
+      },
+      {
+        name: "Braingain.ai",
+        desc: "Landing corporativa para empresa de soluciones de IA aplicadas a m\u00faltiples industrias.",
+      },
     ],
-    filename: 'Oscar_Sanchez_Rueda_CV.pdf',
+    filename: "Oscar_Sanchez_Rueda_CV.pdf",
   },
   en: {
-    contact: 'CONTACT',
-    languages: 'LANGUAGES',
-    lang1: 'Spanish \u2014 Native',
-    lang2: 'English \u2014 C1 Cambridge',
-    education: 'EDUCATION',
+    contact: "CONTACT",
+    languages: "LANGUAGES",
+    lang1: "Spanish \u2014 Native",
+    lang2: "English \u2014 C1 Cambridge",
+    education: "EDUCATION",
     edu: [
-      { degree: 'MSc Artificial Intelligence', school: 'UNIR', year: '2023-2024', color: COLORS.unir },
-      { degree: 'BSc Telecom Engineering', school: 'UPM', year: '2014-2018', color: COLORS.upm },
-      { degree: 'C1 Advanced', school: 'Cambridge', year: '2019', color: COLORS.cambridge },
+      {
+        degree: "MSc Artificial Intelligence",
+        school: "UNIR",
+        year: "2023-2024",
+        color: COLORS.unir,
+      },
+      {
+        degree: "BSc Telecom Engineering",
+        school: "UPM",
+        year: "2014-2018",
+        color: COLORS.upm,
+      },
+      {
+        degree: "C1 Advanced",
+        school: "Cambridge",
+        year: "2019",
+        color: COLORS.cambridge,
+      },
     ],
-    expTitle: 'EXPERIENCE',
+    expTitle: "EXPERIENCE",
     jobs: [
       {
-        role: 'MSc Thesis Director',
-        company: 'UNIR',
-        period: 'Mar 2026 - Present',
+        role: "MSc Thesis Director",
+        company: "UNIR",
+        period: "Mar 2026 - Present",
         color: COLORS.unir,
-        desc: 'Supervising and evaluating Master\'s theses in Artificial Intelligence programs.',
+        desc: "Supervising and evaluating Master's theses in Artificial Intelligence programs.",
       },
       {
-        role: 'ML / Deep Learning Professor',
-        company: 'CUNEF Universidad',
-        companyUrl: 'https://www.cunef.edu/en/faculty-and-research/sanchez-rueda-oscar/',
-        period: 'Jun 2025 - Present',
+        role: "ML / Deep Learning Professor",
+        company: "CUNEF Universidad",
+        companyUrl:
+          "https://www.cunef.edu/en/faculty-and-research/sanchez-rueda-oscar/",
+        period: "Jun 2025 - Present",
         color: COLORS.cunef,
-        desc: 'Designing and delivering Machine Learning and Deep Learning curricula, bridging academic theory with real-world industry applications.',
+        desc: "Designing and delivering Machine Learning and Deep Learning curricula, bridging academic theory with real-world industry applications.",
       },
       {
-        role: 'Head of Data / Cloud / AI',
-        company: 'Ego Cogito',
-        period: 'Oct 2020 - Mar 2026 \u00b7 5 yrs 6 mos',
+        role: "Head of Data / Cloud / AI",
+        company: "Ego Cogito",
+        period: "Oct 2020 - Mar 2026 \u00b7 5 yrs 6 mos",
         color: COLORS.ego,
-        desc: 'Led digital transformation as de facto CTO: GCP cloud architecture, ETL pipelines, process automation and data strategy. Promoted from Data Engineer to Head in 15 months.',
+        desc: "Led digital transformation as de facto CTO: GCP cloud architecture, ETL pipelines, process automation and data strategy. Promoted from Data Engineer to Head in 15 months.",
       },
       {
-        role: 'Associate Consultant',
-        company: 'Boston Consulting Group (BCG)',
-        period: 'Sep 2018 - Oct 2020 \u00b7 2 yrs 2 mos',
+        role: "Associate Consultant",
+        company: "Boston Consulting Group (BCG)",
+        period: "Sep 2018 - Oct 2020 \u00b7 2 yrs 2 mos",
         color: COLORS.bcg,
-        desc: 'Strategic consulting and Python backend development for large-scale corporate projects in cross-functional teams.',
+        desc: "Strategic consulting and Python backend development for large-scale corporate projects in cross-functional teams.",
       },
     ],
-    projTitle: 'PROJECTS',
+    projTitle: "PROJECTS",
     projects: [
-      { name: 'VKB Academy', desc: 'Full-featured LMS for a basketball club: courses, exams, certificates, AI tutor, and gamification system.' },
-      { name: 'FBM Designaciones', desc: 'Automated referee assignment system with greedy solver, Excel/PDF export and route calculator.' },
-      { name: 'Sites Platform', desc: 'Proprietary content generation and distribution infrastructure at scale with generative AI and integrated monetization.' },
+      {
+        name: "VKB Academy",
+        desc: "Full-featured LMS for a basketball club: courses, exams, certificates, AI tutor, and gamification system.",
+      },
+      {
+        name: "FBM Designaciones",
+        desc: "Automated referee assignment system with greedy solver, Excel/PDF export and route calculator.",
+      },
+      {
+        name: "Sites Platform",
+        desc: "Proprietary content generation and distribution infrastructure at scale with generative AI and integrated monetization.",
+      },
+      {
+        name: "TFE Director Toolkit",
+        desc: "Interactive toolkit for supervising MSc theses in AI Master's (UNIR): rubrics, guides and instructions.",
+      },
+      {
+        name: "Braingain.ai",
+        desc: "Corporate landing for an AI solutions company serving multiple industries.",
+      },
     ],
-    filename: 'Oscar_Sanchez_Rueda_CV_EN.pdf',
+    filename: "Oscar_Sanchez_Rueda_CV_EN.pdf",
   },
 };
 
@@ -126,24 +192,26 @@ function drawSidebar(doc, photoBase64, lang) {
   const t = LANG[lang];
 
   doc.setFillColor(...COLORS.sidebar);
-  doc.rect(0, 0, W, H, 'F');
+  doc.rect(0, 0, W, H, "F");
 
   doc.setFillColor(...COLORS.primary);
-  doc.rect(W - 0.5, 0, 0.5, H, 'F');
+  doc.rect(W - 0.5, 0, 0.5, H, "F");
 
   if (photoBase64) {
-    const cx = W / 2, cy = 38, r = 18;
-    doc.addImage(photoBase64, 'PNG', cx - r, cy - r, r * 2, r * 2);
+    const cx = W / 2,
+      cy = 38,
+      r = 18;
+    doc.addImage(photoBase64, "PNG", cx - r, cy - r, r * 2, r * 2);
   }
 
   let y = 65;
 
-  doc.setFont('helvetica', 'bold');
+  doc.setFont("helvetica", "bold");
   doc.setFontSize(11);
   doc.setTextColor(...COLORS.text);
-  doc.text('\u00d3scar', W / 2, y, { align: 'center' });
+  doc.text("\u00d3scar", W / 2, y, { align: "center" });
   y += 5;
-  doc.text('S\u00e1nchez Rueda', W / 2, y, { align: 'center' });
+  doc.text("S\u00e1nchez Rueda", W / 2, y, { align: "center" });
   y += 10;
 
   doc.setDrawColor(200, 200, 210);
@@ -155,20 +223,20 @@ function drawSidebar(doc, photoBase64, lang) {
   sidebarSection(doc, t.contact, y);
   y += 7;
   doc.setFontSize(8.5);
-  doc.setFont('helvetica', 'normal');
+  doc.setFont("helvetica", "normal");
   doc.setTextColor(...COLORS.muted);
-  doc.text('Madrid, Spain', 12, y);
+  doc.text("Madrid, Spain", 12, y);
   y += 5.5;
-  doc.text('linkedin.com/in/oscar-', 12, y);
+  doc.text("linkedin.com/in/oscar-", 12, y);
   y += 4.5;
-  doc.text('sanchez-rueda', 12, y);
+  doc.text("sanchez-rueda", 12, y);
   y += 10;
 
   // Languages
   sidebarSection(doc, t.languages, y);
   y += 7;
   doc.setFontSize(8.5);
-  doc.setFont('helvetica', 'normal');
+  doc.setFont("helvetica", "normal");
   doc.setTextColor(...COLORS.sidebarText);
   doc.text(t.lang1, 12, y);
   y += 5.5;
@@ -176,23 +244,23 @@ function drawSidebar(doc, photoBase64, lang) {
   y += 10;
 
   // Skills
-  sidebarSection(doc, 'TECH STACK', y);
+  sidebarSection(doc, "TECH STACK", y);
   y += 7;
 
   const skillGroups = [
-    { label: 'Cloud', items: 'GCP, AWS, Docker, CI/CD' },
-    { label: 'AI/ML', items: 'Deep Learning, NLP, LLMs, PyTorch' },
-    { label: 'Data', items: 'BigQuery, PostgreSQL, ETL, Redis' },
-    { label: 'Dev', items: 'Python, TypeScript, React, NestJS' },
+    { label: "Cloud", items: "GCP, AWS, Docker, CI/CD" },
+    { label: "AI/ML", items: "Deep Learning, NLP, LLMs, PyTorch" },
+    { label: "Data", items: "BigQuery, PostgreSQL, ETL, Redis" },
+    { label: "Dev", items: "Python, TypeScript, React, NestJS" },
   ];
 
   skillGroups.forEach((g) => {
-    doc.setFont('helvetica', 'bold');
+    doc.setFont("helvetica", "bold");
     doc.setFontSize(8);
     doc.setTextColor(...COLORS.primary);
     doc.text(g.label, 12, y);
     y += 4.5;
-    doc.setFont('helvetica', 'normal');
+    doc.setFont("helvetica", "normal");
     doc.setFontSize(8);
     doc.setTextColor(...COLORS.sidebarText);
     const lines = doc.splitTextToSize(g.items, W - 24);
@@ -207,12 +275,12 @@ function drawSidebar(doc, photoBase64, lang) {
   y += 7;
 
   t.edu.forEach((e) => {
-    doc.setFont('helvetica', 'bold');
+    doc.setFont("helvetica", "bold");
     doc.setFontSize(8.5);
     doc.setTextColor(...COLORS.text);
     doc.text(e.degree, 12, y);
     y += 4.5;
-    doc.setFont('helvetica', 'normal');
+    doc.setFont("helvetica", "normal");
     doc.setFontSize(8);
     doc.setTextColor(...e.color);
     doc.text(e.school, 12, y);
@@ -223,7 +291,7 @@ function drawSidebar(doc, photoBase64, lang) {
 }
 
 function sidebarSection(doc, title, y) {
-  doc.setFont('helvetica', 'bold');
+  doc.setFont("helvetica", "bold");
   doc.setFontSize(8);
   doc.setTextColor(...COLORS.primary);
   doc.text(title, 12, y);
@@ -238,26 +306,30 @@ function drawMain(doc, lang) {
   let y = 18;
   const t = LANG[lang];
 
-  doc.setFont('helvetica', 'bold');
+  doc.setFont("helvetica", "bold");
   doc.setFontSize(18);
   doc.setTextColor(...COLORS.text);
-  doc.text('\u00d3scar S\u00e1nchez Rueda', x, y);
+  doc.text("\u00d3scar S\u00e1nchez Rueda", x, y);
   y += 7;
-  doc.setFont('helvetica', 'normal');
+  doc.setFont("helvetica", "normal");
   doc.setFontSize(10);
   doc.setTextColor(...COLORS.muted);
-  doc.text('Head of Data / Cloud / AI  |  ML Professor  |  Telecom Engineer', x, y);
+  doc.text(
+    "Head of Data / Cloud / AI  |  ML Professor  |  Telecom Engineer",
+    x,
+    y,
+  );
   y += 6;
 
   // CV Web link — prominent, right below subtitle
-  const cvUrl = 'https://cv-oscar-sanchez.vercel.app';
-  const cvLabel = lang === 'en' ? 'Web CV: ' : 'CV Web: ';
-  doc.setFont('helvetica', 'bold');
+  const cvUrl = "https://cv-oscar-sanchez.vercel.app";
+  const cvLabel = lang === "en" ? "Web CV: " : "CV Web: ";
+  doc.setFont("helvetica", "bold");
   doc.setFontSize(9);
   doc.setTextColor(...COLORS.primary);
   doc.text(cvLabel, x, y);
   const labelW = doc.getTextWidth(cvLabel);
-  doc.setFont('helvetica', 'normal');
+  doc.setFont("helvetica", "normal");
   doc.text(cvUrl, x + labelW, y);
   const totalW = labelW + doc.getTextWidth(cvUrl);
   doc.setDrawColor(...COLORS.primary);
@@ -267,11 +339,11 @@ function drawMain(doc, lang) {
   y += 7;
 
   doc.setFillColor(...COLORS.primary);
-  doc.rect(x, y, maxW, 0.6, 'F');
+  doc.rect(x, y, maxW, 0.6, "F");
   y += 10;
 
   // Experience
-  doc.setFont('helvetica', 'bold');
+  doc.setFont("helvetica", "bold");
   doc.setFontSize(12);
   doc.setTextColor(...COLORS.primary);
   doc.text(t.expTitle, x, y);
@@ -279,15 +351,15 @@ function drawMain(doc, lang) {
 
   t.jobs.forEach((job) => {
     doc.setFillColor(...job.color);
-    doc.circle(x + 1.5, y - 1, 1.2, 'F');
+    doc.circle(x + 1.5, y - 1, 1.2, "F");
 
-    doc.setFont('helvetica', 'bold');
+    doc.setFont("helvetica", "bold");
     doc.setFontSize(10.5);
     doc.setTextColor(...COLORS.text);
     doc.text(job.role, x + 6, y);
     y += 5;
 
-    doc.setFont('helvetica', 'normal');
+    doc.setFont("helvetica", "normal");
     doc.setFontSize(9);
     doc.setTextColor(...job.color);
     doc.text(job.company, x + 6, y);
@@ -300,7 +372,7 @@ function drawMain(doc, lang) {
     }
     y += 4.5;
 
-    doc.setFont('helvetica', 'normal');
+    doc.setFont("helvetica", "normal");
     doc.setFontSize(8);
     doc.setTextColor(...COLORS.muted);
     doc.text(job.period, x + 6, y);
@@ -316,19 +388,19 @@ function drawMain(doc, lang) {
   y += 2;
 
   // Projects
-  doc.setFont('helvetica', 'bold');
+  doc.setFont("helvetica", "bold");
   doc.setFontSize(12);
   doc.setTextColor(...COLORS.primary);
   doc.text(t.projTitle, x, y);
   y += 9;
 
   t.projects.forEach((p) => {
-    doc.setFont('helvetica', 'bold');
+    doc.setFont("helvetica", "bold");
     doc.setFontSize(10);
     doc.setTextColor(...COLORS.text);
     doc.text(p.name, x + 2, y);
     y += 5;
-    doc.setFont('helvetica', 'normal');
+    doc.setFont("helvetica", "normal");
     doc.setFontSize(8.5);
     doc.setTextColor(...COLORS.muted);
     const lines = doc.splitTextToSize(p.desc, maxW - 6);
@@ -340,17 +412,17 @@ function drawMain(doc, lang) {
 }
 
 function addFooter(doc, y, lang) {
-  const url = 'https://cv-oscar-sanchez.vercel.app';
-  const label = lang === 'en' ? 'Web CV' : 'CV Web';
+  const url = "https://cv-oscar-sanchez.vercel.app";
+  const label = lang === "en" ? "Web CV" : "CV Web";
   const x = 78;
-  doc.setFont('helvetica', 'bold');
+  doc.setFont("helvetica", "bold");
   doc.setFontSize(9);
   doc.setTextColor(...COLORS.primary);
   const labelW = doc.getTextWidth(label);
   doc.text(label, x + 2, y);
-  doc.setFont('helvetica', 'normal');
+  doc.setFont("helvetica", "normal");
   doc.setFontSize(8);
-  const urlText = '  ' + url;
+  const urlText = "  " + url;
   doc.setTextColor(...COLORS.muted);
   doc.text(urlText, x + 2 + labelW, y);
   const totalW = labelW + doc.getTextWidth(urlText);
@@ -363,16 +435,19 @@ function addFooter(doc, y, lang) {
 function loadImageAsBase64(url) {
   return new Promise((resolve) => {
     const img = new Image();
-    img.crossOrigin = 'anonymous';
+    img.crossOrigin = "anonymous";
     img.onload = () => {
-      const canvas = document.createElement('canvas');
+      const canvas = document.createElement("canvas");
       canvas.width = img.width;
       canvas.height = img.height;
-      const ctx = canvas.getContext('2d');
+      const ctx = canvas.getContext("2d");
       ctx.drawImage(img, 0, 0);
-      resolve(canvas.toDataURL('image/png'));
+      resolve(canvas.toDataURL("image/png"));
     };
-    img.onerror = () => { console.warn('Failed to load photo for CV'); resolve(null); };
+    img.onerror = () => {
+      console.warn("Failed to load photo for CV");
+      resolve(null);
+    };
     img.src = url;
   });
 }
@@ -380,9 +455,9 @@ function loadImageAsBase64(url) {
 let cachedPhoto = null;
 
 async function buildCV(lang) {
-  const { jsPDF } = await import('jspdf');
-  const doc = new jsPDF({ unit: 'mm', format: 'a4' });
-  if (!cachedPhoto) cachedPhoto = await loadImageAsBase64('/foto.png');
+  const { jsPDF } = await import("jspdf");
+  const doc = new jsPDF({ unit: "mm", format: "a4" });
+  if (!cachedPhoto) cachedPhoto = await loadImageAsBase64("/foto.png");
   const photoBase64 = cachedPhoto;
   drawSidebar(doc, photoBase64, lang);
   drawMain(doc, lang);
@@ -390,9 +465,9 @@ async function buildCV(lang) {
 }
 
 export async function generateCV() {
-  await buildCV('es');
+  await buildCV("es");
 }
 
 export async function generateCVen() {
-  await buildCV('en');
+  await buildCV("en");
 }
