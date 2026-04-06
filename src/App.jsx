@@ -31,7 +31,7 @@ const i18n = {
     },
     hero: {
       tagline:
-        "Ingeniero de Telecomunicaciones reconvertido en líder de Data, Cloud e IA. Construyo sistemas inteligentes y formo a la próxima generación de ingenieros.",
+        "Me apasiona identificar casos de uso donde la IA avanzada genera impacto real. Combino ese perfil técnico con una vocación docente: disfruto formando y transmitiendo conocimiento a la próxima generación de ingenieros.",
       badges: [
         "Madrid, Spain",
         "Profesor CUNEF",
@@ -184,7 +184,7 @@ const i18n = {
     },
     hero: {
       tagline:
-        "Telecom Engineer turned Data, Cloud & AI leader. I build intelligent systems and train the next generation of engineers.",
+        "I love finding use cases where advanced AI creates real impact. I combine that technical drive with a passion for teaching and shaping the next generation of engineers.",
       badges: [
         "Madrid, Spain",
         "CUNEF Professor",
