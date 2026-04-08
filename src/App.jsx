@@ -27,6 +27,7 @@ const i18n = {
       skills: "Skills",
       education: "Formación",
       projects: "Proyectos",
+      recommendations: "Recomendaciones",
       download: "Descargar CV",
     },
     hero: {
@@ -146,6 +147,17 @@ const i18n = {
         },
       ],
     },
+    recommendations: {
+      label: "Recomendaciones",
+      title: "Lo que dicen de mí",
+      items: [
+        {
+          name: "Hector Parra Martinez",
+          role: "Customer Solutions Engineer @ Google",
+          text: "Óscar es un experto increíble en todo lo relacionado con Google Cloud Platform, con una gran actitud y un enorme apetito por aprender cosas nuevas. Trabajar con él en un gran cliente como Ego Cogito fue realmente agradable e interesante, porque consiguió hacer que lo difícil fuera fácil (algo que se agradece mucho cuando los proyectos tienen escala masiva), y que los proyectos avanzasen en tiempo y forma, encargándose de sus tareas con rapidez y fiabilidad. Óscar funcionará de forma excelente en cualquier equipo o proyecto donde haga falta una mezcla de talento consolidado, actitud decidida y la capacidad de hacer que las cosas funcionen bien y se completen a tiempo.",
+        },
+      ],
+    },
     projects: {
       label: "Proyectos",
       title: "Lo que construyo",
@@ -180,6 +192,7 @@ const i18n = {
       skills: "Skills",
       education: "Education",
       projects: "Projects",
+      recommendations: "Recommendations",
       download: "Download CV",
     },
     hero: {
@@ -299,6 +312,17 @@ const i18n = {
         },
       ],
     },
+    recommendations: {
+      label: "Recommendations",
+      title: "What others say",
+      items: [
+        {
+          name: "Hector Parra Martinez",
+          role: "Customer Solutions Engineer @ Google",
+          text: "Óscar is an incredible expert in everything related to Google Cloud Platform, with a great attitude and a huge appetite for learning new things. Working with him at a major client like Ego Cogito was truly enjoyable and interesting, because he managed to make the difficult easy (something greatly appreciated when projects are at massive scale), and kept projects moving on time, handling his tasks with speed and reliability. Óscar will perform excellently in any team or project that needs a mix of consolidated talent, a determined attitude, and the ability to make things work well and get completed on time.",
+        },
+      ],
+    },
     projects: {
       label: "Projects",
       title: "What I build",
@@ -403,6 +427,9 @@ export default function App() {
           </li>
           <li>
             <a href="#projects">{t.nav.projects}</a>
+          </li>
+          <li>
+            <a href="#recommendations">{t.nav.recommendations}</a>
           </li>
           <li>
             <button
@@ -594,6 +621,25 @@ export default function App() {
               <div className="project-title">{p.title}</div>
               <p className="project-desc">{p.desc}</p>
             </div>
+          ))}
+        </div>
+      </section>
+
+      {/* RECOMMENDATIONS */}
+      <section id="recommendations">
+        <div className="fade-in">
+          <span className="section-label">{t.recommendations.label}</span>
+          <h2 className="section-title">{t.recommendations.title}</h2>
+        </div>
+        <div className="recommendations-grid">
+          {t.recommendations.items.map((rec, i) => (
+            <blockquote className="recommendation-card fade-in" key={i}>
+              <p className="recommendation-text">{rec.text}</p>
+              <footer className="recommendation-author">
+                <div className="recommendation-name">{rec.name}</div>
+                <div className="recommendation-role">{rec.role}</div>
+              </footer>
+            </blockquote>
           ))}
         </div>
       </section>
