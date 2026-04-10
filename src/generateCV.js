@@ -302,6 +302,15 @@ function drawSidebar(doc, photoBase64, lang) {
   });
 }
 
+function drawSidebarBackground(doc) {
+  const W = 70;
+  const H = 297;
+  doc.setFillColor(...COLORS.sidebar);
+  doc.rect(0, 0, W, H, "F");
+  doc.setFillColor(...COLORS.primary);
+  doc.rect(W - 0.5, 0, 0.5, H, "F");
+}
+
 function sidebarSection(doc, title, y) {
   doc.setFont("helvetica", "bold");
   doc.setFontSize(8);
@@ -430,6 +439,7 @@ function drawMain(doc, lang) {
 
   if (y + recHeight > 285) {
     doc.addPage();
+    drawSidebarBackground(doc);
     y = 20;
   }
 
