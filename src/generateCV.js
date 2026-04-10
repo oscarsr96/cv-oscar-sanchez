@@ -439,7 +439,7 @@ function drawMain(doc, lang) {
   doc.text(t.recTitle, x, y);
   y += 9;
 
-  doc.setFont("helvetica", "italic");
+  doc.setFont("helvetica", "normal");
   doc.setFontSize(8.5);
   doc.setTextColor(70, 70, 85);
   doc.text(recLines, x + 2, y);
