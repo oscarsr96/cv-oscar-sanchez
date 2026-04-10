@@ -98,6 +98,12 @@ const LANG = {
         desc: "Landing corporativa para empresa de soluciones de IA aplicadas a m\u00faltiples industrias.",
       },
     ],
+    recTitle: "RECOMENDACIONES",
+    recommendation: {
+      name: "Hector Parra Martinez",
+      role: "Customer Solutions Engineer @ Google",
+      text: "\u00d3scar es un experto incre\u00edble en todo lo relacionado con Google Cloud Platform, con una gran actitud y un enorme apetito por aprender cosas nuevas. Trabajar con \u00e9l en un gran cliente como Ego Cogito fue realmente agradable e interesante, porque consigui\u00f3 hacer que lo dif\u00edcil fuera f\u00e1cil (algo que se agradece mucho cuando los proyectos tienen escala masiva), y que los proyectos avanzasen en tiempo y forma, encarg\u00e1ndose de sus tareas con rapidez y fiabilidad. \u00d3scar funcionar\u00e1 de forma excelente en cualquier equipo o proyecto donde haga falta una mezcla de talento consolidado, actitud decidida y la capacidad de hacer que las cosas funcionen bien y se completen a tiempo.",
+    },
     filename: "Oscar_Sanchez_Rueda_CV.pdf",
   },
   en: {
@@ -182,6 +188,12 @@ const LANG = {
         desc: "Corporate landing for an AI solutions company serving multiple industries.",
       },
     ],
+    recTitle: "RECOMMENDATIONS",
+    recommendation: {
+      name: "Hector Parra Martinez",
+      role: "Customer Solutions Engineer @ Google",
+      text: "\u00d3scar is an incredible expert in everything related to Google Cloud Platform, with a great attitude and a huge appetite for learning new things. Working with him at a major client like Ego Cogito was truly enjoyable and interesting, because he managed to make the difficult easy (something greatly appreciated when projects are at massive scale), and kept projects moving on time, handling his tasks with speed and reliability. \u00d3scar will perform excellently in any team or project that needs a mix of consolidated talent, a determined attitude, and the ability to make things work well and get completed on time.",
+    },
     filename: "Oscar_Sanchez_Rueda_CV_EN.pdf",
   },
 };
@@ -407,6 +419,34 @@ function drawMain(doc, lang) {
     doc.text(lines, x + 2, y);
     y += lines.length * 4 + 5;
   });
+
+  y += 2;
+
+  // Recommendation
+  doc.setFont("helvetica", "bold");
+  doc.setFontSize(12);
+  doc.setTextColor(...COLORS.primary);
+  doc.text(t.recTitle, x, y);
+  y += 9;
+
+  const rec = t.recommendation;
+  doc.setFont("helvetica", "italic");
+  doc.setFontSize(8.5);
+  doc.setTextColor(70, 70, 85);
+  const recLines = doc.splitTextToSize(`\u201c${rec.text}\u201d`, maxW - 6);
+  doc.text(recLines, x + 2, y);
+  y += recLines.length * 3.8 + 4;
+
+  doc.setFont("helvetica", "bold");
+  doc.setFontSize(8.5);
+  doc.setTextColor(...COLORS.text);
+  doc.text(rec.name, x + 2, y);
+  y += 4;
+  doc.setFont("helvetica", "normal");
+  doc.setFontSize(8);
+  doc.setTextColor(...COLORS.muted);
+  doc.text(rec.role, x + 2, y);
+  y += 6;
 
   return y;
 }
