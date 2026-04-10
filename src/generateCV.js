@@ -422,18 +422,26 @@ function drawMain(doc, lang) {
 
   y += 2;
 
-  // Recommendation
+  // Recommendation — add new page if it won't fit
+  const rec = t.recommendation;
+  doc.setFontSize(8.5);
+  const recLines = doc.splitTextToSize(`\u201c${rec.text}\u201d`, maxW - 6);
+  const recHeight = 9 + recLines.length * 3.8 + 4 + 4 + 6;
+
+  if (y + recHeight > 285) {
+    doc.addPage();
+    y = 20;
+  }
+
   doc.setFont("helvetica", "bold");
   doc.setFontSize(12);
   doc.setTextColor(...COLORS.primary);
   doc.text(t.recTitle, x, y);
   y += 9;
 
-  const rec = t.recommendation;
   doc.setFont("helvetica", "italic");
   doc.setFontSize(8.5);
   doc.setTextColor(70, 70, 85);
-  const recLines = doc.splitTextToSize(`\u201c${rec.text}\u201d`, maxW - 6);
   doc.text(recLines, x + 2, y);
   y += recLines.length * 3.8 + 4;
 
