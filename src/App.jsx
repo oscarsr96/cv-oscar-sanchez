@@ -1,6 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { generateCV, generateCVen } from "./generateCV";
 
+const prefersReducedMotion = () =>
+  typeof window !== "undefined" &&
+  window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+
 function useScrollReveal() {
   const ref = useRef(null);
   useEffect(() => {
@@ -15,6 +19,124 @@ function useScrollReveal() {
     const els = ref.current?.querySelectorAll(".fade-in");
     els?.forEach((el) => observer.observe(el));
     return () => observer.disconnect();
+  }, []);
+  return ref;
+}
+
+// Animated count-up that triggers when the card scrolls into view.
+function StatCard({ value, label }) {
+  const ref = useRef(null);
+  const [display, setDisplay] = useState(value);
+  const match = String(value).match(/^(\D*)(\d+)(\D*)$/);
+
+  useEffect(() => {
+    if (!match) return;
+    const target = parseInt(match[2], 10);
+    const [, prefix, , suffix] = match;
+    if (prefersReducedMotion()) {
+      setDisplay(`${prefix}${target}${suffix}`);
+      return;
+    }
+    setDisplay(`${prefix}0${suffix}`);
+    let raf;
+    let started = false;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (!entries[0].isIntersecting || started) return;
+        started = true;
+        const duration = 1100;
+        const start = performance.now();
+        const tick = (now) => {
+          const p = Math.min((now - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - p, 3);
+          setDisplay(`${prefix}${Math.round(eased * target)}${suffix}`);
+          if (p < 1) raf = requestAnimationFrame(tick);
+        };
+        raf = requestAnimationFrame(tick);
+      },
+      { threshold: 0.4 },
+    );
+    if (ref.current) observer.observe(ref.current);
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(raf);
+    };
+  }, [value]);
+
+  return (
+    <TiltCard forwardRef={ref} className="stat-card tilt">
+      <div className="stat-number">{display}</div>
+      <div className="stat-label">{label}</div>
+    </TiltCard>
+  );
+}
+
+// Card that tilts in 3D toward the cursor and shows a glow that follows it.
+function TiltCard({ className = "", children, forwardRef }) {
+  const innerRef = useRef(null);
+  const ref = forwardRef || innerRef;
+
+  const onMove = (e) => {
+    if (prefersReducedMotion()) return;
+    const el = ref.current;
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    const px = (e.clientX - r.left) / r.width;
+    const py = (e.clientY - r.top) / r.height;
+    el.style.setProperty("--rx", `${(0.5 - py) * 8}deg`);
+    el.style.setProperty("--ry", `${(px - 0.5) * 8}deg`);
+    el.style.setProperty("--mx", `${px * 100}%`);
+    el.style.setProperty("--my", `${py * 100}%`);
+  };
+  const onLeave = () => {
+    const el = ref.current;
+    if (!el) return;
+    el.style.setProperty("--rx", "0deg");
+    el.style.setProperty("--ry", "0deg");
+  };
+
+  return (
+    <div
+      ref={ref}
+      className={className}
+      onMouseMove={onMove}
+      onMouseLeave={onLeave}
+    >
+      {children}
+    </div>
+  );
+}
+
+// Grows the timeline fill line based on scroll position through the section.
+function useTimelineProgress() {
+  const ref = useRef(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || prefersReducedMotion()) {
+      el?.style.setProperty("--timeline-progress", "1");
+      return;
+    }
+    let raf;
+    const update = () => {
+      const r = el.getBoundingClientRect();
+      const vh = window.innerHeight;
+      const total = r.height + vh * 0.5;
+      const passed = vh * 0.75 - r.top;
+      const p = Math.max(0, Math.min(passed / total, 1));
+      el.style.setProperty("--timeline-progress", String(p));
+    };
+    const onScroll = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      cancelAnimationFrame(raf);
+    };
   }, []);
   return ref;
 }
@@ -394,6 +516,7 @@ const skillCategories = [
 
 export default function App() {
   const rootRef = useScrollReveal();
+  const timelineRef = useTimelineProgress();
   const [lang, setLang] = useState("es");
   const t = i18n[lang];
 
@@ -470,19 +593,26 @@ export default function App() {
 
       {/* HERO */}
       <section className="hero">
+        <div className="hero-aurora" aria-hidden="true" />
         <div className="hero-content">
-          <img
-            src="/foto.png"
-            alt="Óscar Sánchez Rueda"
-            className="hero-avatar"
-            width={140}
-            height={140}
-          />
-          <h1 className="hero-name">Óscar Sánchez Rueda</h1>
+          <div className="hero-avatar-ring">
+            <img
+              src="/foto.png"
+              alt="Óscar Sánchez Rueda"
+              className="hero-avatar"
+              width={140}
+              height={140}
+            />
+          </div>
+          <h1 className="hero-name hero-name--gradient">Óscar Sánchez Rueda</h1>
           <p className="hero-tagline">{t.hero.tagline}</p>
           <div className="hero-badges">
-            {t.hero.badges.map((b) => (
-              <span className="badge" key={b}>
+            {t.hero.badges.map((b, i) => (
+              <span
+                className="badge badge--pop"
+                style={{ animationDelay: `${0.4 + i * 0.08}s` }}
+                key={b}
+              >
                 {b}
               </span>
             ))}
@@ -516,10 +646,7 @@ export default function App() {
           </div>
           <div className="about-stats fade-in">
             {t.about.stats.map((s) => (
-              <div className="stat-card" key={s.label}>
-                <div className="stat-number">{s.number}</div>
-                <div className="stat-label">{s.label}</div>
-              </div>
+              <StatCard value={s.number} label={s.label} key={s.label} />
             ))}
           </div>
         </div>
@@ -531,7 +658,10 @@ export default function App() {
           <span className="section-label">{t.experience.label}</span>
           <h2 className="section-title">{t.experience.title}</h2>
         </div>
-        <div className="timeline">
+        <div className="timeline" ref={timelineRef}>
+          <span className="timeline-track" aria-hidden="true">
+            <span className="timeline-fill" />
+          </span>
           {t.experience.items.map((exp, i) => (
             <div
               className={`timeline-item fade-in${exp.active ? " timeline-item--active" : ""}`}
@@ -617,10 +747,10 @@ export default function App() {
         </div>
         <div className="projects-grid">
           {t.projects.items.map((p, i) => (
-            <div className="project-card fade-in" key={i}>
+            <TiltCard className="project-card tilt fade-in" key={i}>
               <div className="project-title">{p.title}</div>
               <p className="project-desc">{p.desc}</p>
-            </div>
+            </TiltCard>
           ))}
         </div>
       </section>
