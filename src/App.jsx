@@ -593,7 +593,6 @@ export default function App() {
 
       {/* HERO */}
       <section className="hero">
-        <div className="hero-aurora" aria-hidden="true" />
         <div className="hero-content">
           <div className="hero-avatar-ring">
             <img
