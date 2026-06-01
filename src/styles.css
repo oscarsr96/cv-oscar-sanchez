@@ -210,18 +210,6 @@ a:hover {
   position: relative;
   z-index: 1;
   max-width: 720px;
-  animation: hero-rise 700ms var(--ease) both;
-}
-
-@keyframes hero-rise {
-  from {
-    opacity: 0;
-    transform: translateY(24px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
 }
 
 /* Rotating gradient ring around the avatar */
@@ -290,25 +278,6 @@ a:hover {
 @keyframes name-shine {
   to {
     background-position: 220% center;
-  }
-}
-
-.badge--pop {
-  opacity: 0;
-  animation: badge-pop 480ms var(--ease) forwards;
-}
-
-@keyframes badge-pop {
-  0% {
-    opacity: 0;
-    transform: scale(0.6) translateY(8px);
-  }
-  60% {
-    transform: scale(1.06) translateY(0);
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1);
   }
 }
 
@@ -438,6 +407,10 @@ section {
   color: var(--color-muted);
   font-size: 16px;
   line-height: 1.75;
+}
+
+.about-text p {
+  row-gap: 0.18em;
 }
 
 .about-text p + p {
@@ -885,39 +858,7 @@ a.timeline-company:hover {
   color: var(--color-muted);
 }
 
-/* ---- SCROLL ANIMATIONS ---- */
-.fade-in {
-  opacity: 0;
-  transform: translateY(20px);
-  transition:
-    opacity 500ms var(--ease),
-    transform 500ms var(--ease);
-}
-
-.fade-in.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.timeline-item.fade-in:nth-child(2) {
-  transition-delay: 0.08s;
-}
-.timeline-item.fade-in:nth-child(3) {
-  transition-delay: 0.16s;
-}
-.timeline-item.fade-in:nth-child(4) {
-  transition-delay: 0.24s;
-}
-
-.skill-category.fade-in:nth-child(2) {
-  transition-delay: 0.06s;
-}
-.skill-category.fade-in:nth-child(3) {
-  transition-delay: 0.12s;
-}
-.skill-category.fade-in:nth-child(4) {
-  transition-delay: 0.18s;
-}
+/* Scroll-reveal motion is handled by framer-motion (see src/motion.jsx). */
 
 /* ---- RESPONSIVE ---- */
 @media (max-width: 768px) {
@@ -976,13 +917,8 @@ a.timeline-company:hover {
   .hero-avatar-ring,
   .hero-avatar,
   .hero-name--gradient,
-  .badge--pop,
-  .hero-content,
   .timeline-item--active::before {
     animation: none !important;
-  }
-  .badge--pop {
-    opacity: 1;
   }
   .hero-name--gradient {
     background-position: 0 center;

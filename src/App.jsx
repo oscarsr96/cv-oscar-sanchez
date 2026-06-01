@@ -1,27 +1,22 @@
 import { useEffect, useRef, useState } from "react";
+import { motion } from "framer-motion";
 import { generateCV, generateCVen } from "./generateCV";
+import { Reveal, RevealGroup, Item, WordReveal, revealItem } from "./motion";
 
 const prefersReducedMotion = () =>
   typeof window !== "undefined" &&
   window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
-function useScrollReveal() {
-  const ref = useRef(null);
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) e.target.classList.add("visible");
-        });
-      },
-      { threshold: 0.1 },
-    );
-    const els = ref.current?.querySelectorAll(".fade-in");
-    els?.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
-  }, []);
-  return ref;
-}
+// Pill badges pop in with a touch of overshoot.
+const badgePop = {
+  hidden: { opacity: 0, scale: 0.6, y: 8 },
+  show: {
+    opacity: 1,
+    scale: 1,
+    y: 0,
+    transition: { duration: 0.45, ease: [0.34, 1.56, 0.64, 1] },
+  },
+};
 
 // Animated count-up that triggers when the card scrolls into view.
 function StatCard({ value, label }) {
@@ -64,7 +59,7 @@ function StatCard({ value, label }) {
   }, [value]);
 
   return (
-    <TiltCard forwardRef={ref} className="stat-card tilt">
+    <TiltCard forwardRef={ref} className="stat-card tilt" variants={revealItem}>
       <div className="stat-number">{display}</div>
       <div className="stat-label">{label}</div>
     </TiltCard>
@@ -72,7 +67,8 @@ function StatCard({ value, label }) {
 }
 
 // Card that tilts in 3D toward the cursor and shows a glow that follows it.
-function TiltCard({ className = "", children, forwardRef }) {
+// Renders a motion.div so it can also participate in stagger reveals.
+function TiltCard({ className = "", children, forwardRef, variants, ...rest }) {
   const innerRef = useRef(null);
   const ref = forwardRef || innerRef;
 
@@ -96,14 +92,16 @@ function TiltCard({ className = "", children, forwardRef }) {
   };
 
   return (
-    <div
+    <motion.div
       ref={ref}
       className={className}
+      variants={variants}
       onMouseMove={onMove}
       onMouseLeave={onLeave}
+      {...rest}
     >
       {children}
-    </div>
+    </motion.div>
   );
 }
 
@@ -515,13 +513,12 @@ const skillCategories = [
 ];
 
 export default function App() {
-  const rootRef = useScrollReveal();
   const timelineRef = useTimelineProgress();
   const [lang, setLang] = useState("es");
   const t = i18n[lang];
 
   return (
-    <div ref={rootRef}>
+    <div>
       {/* NAV */}
       <nav className="nav">
         <a
@@ -593,8 +590,8 @@ export default function App() {
 
       {/* HERO */}
       <section className="hero">
-        <div className="hero-content">
-          <div className="hero-avatar-ring">
+        <RevealGroup className="hero-content" stagger={0.12} amount={0.1}>
+          <Item className="hero-avatar-ring">
             <img
               src="/foto.png"
               alt="Óscar Sánchez Rueda"
@@ -602,21 +599,21 @@ export default function App() {
               width={140}
               height={140}
             />
-          </div>
-          <h1 className="hero-name hero-name--gradient">Óscar Sánchez Rueda</h1>
-          <p className="hero-tagline">{t.hero.tagline}</p>
-          <div className="hero-badges">
-            {t.hero.badges.map((b, i) => (
-              <span
-                className="badge badge--pop"
-                style={{ animationDelay: `${0.4 + i * 0.08}s` }}
-                key={b}
-              >
+          </Item>
+          <Item as="h1" className="hero-name hero-name--gradient">
+            Óscar Sánchez Rueda
+          </Item>
+          <Item as="p" className="hero-tagline">
+            {t.hero.tagline}
+          </Item>
+          <RevealGroup className="hero-badges" stagger={0.05}>
+            {t.hero.badges.map((b) => (
+              <Item as="span" className="badge" variants={badgePop} key={b}>
                 {b}
-              </span>
+              </Item>
             ))}
-          </div>
-          <div className="hero-cta">
+          </RevealGroup>
+          <Item className="hero-cta">
             <a
               href="https://www.linkedin.com/in/%C3%B3scar-s%C3%A1nchez-rueda-8573a4162/"
               target="_blank"
@@ -628,42 +625,44 @@ export default function App() {
             <a href="#experience" className="btn btn-outline">
               {t.hero.cta}
             </a>
-          </div>
-        </div>
+          </Item>
+        </RevealGroup>
       </section>
 
       {/* ABOUT */}
       <section id="about">
-        <div className="fade-in">
+        <Reveal>
           <span className="section-label">{t.about.label}</span>
           <h2 className="section-title">{t.about.title}</h2>
-        </div>
+        </Reveal>
         <div className="about-grid">
-          <div className="about-text fade-in">
-            <p>{t.about.p1}</p>
-            <p>{t.about.p2}</p>
+          <div className="about-text">
+            <WordReveal>{t.about.p1}</WordReveal>
+            <WordReveal>{t.about.p2}</WordReveal>
           </div>
-          <div className="about-stats fade-in">
+          <RevealGroup className="about-stats">
             {t.about.stats.map((s) => (
               <StatCard value={s.number} label={s.label} key={s.label} />
             ))}
-          </div>
+          </RevealGroup>
         </div>
       </section>
 
       {/* EXPERIENCE */}
       <section id="experience">
-        <div className="fade-in">
+        <Reveal>
           <span className="section-label">{t.experience.label}</span>
           <h2 className="section-title">{t.experience.title}</h2>
-        </div>
+        </Reveal>
         <div className="timeline" ref={timelineRef}>
           <span className="timeline-track" aria-hidden="true">
             <span className="timeline-fill" />
           </span>
           {t.experience.items.map((exp, i) => (
-            <div
-              className={`timeline-item fade-in${exp.active ? " timeline-item--active" : ""}`}
+            <Reveal
+              direction="left"
+              amount={0.4}
+              className={`timeline-item${exp.active ? " timeline-item--active" : ""}`}
               key={i}
             >
               <div className="timeline-header">
@@ -692,20 +691,20 @@ export default function App() {
                   </span>
                 ))}
               </div>
-            </div>
+            </Reveal>
           ))}
         </div>
       </section>
 
       {/* SKILLS */}
       <section id="skills">
-        <div className="fade-in">
+        <Reveal>
           <span className="section-label">{t.skills.label}</span>
           <h2 className="section-title">{t.skills.title}</h2>
-        </div>
-        <div className="skills-grid">
+        </Reveal>
+        <RevealGroup className="skills-grid">
           {skillCategories.map((cat, i) => (
-            <div className="skill-category fade-in" key={i}>
+            <Item className="skill-category" key={i}>
               <div className="skill-cat-title">{cat.title}</div>
               <div className="skill-list">
                 {cat.items.map((s) => (
@@ -714,63 +713,67 @@ export default function App() {
                   </span>
                 ))}
               </div>
-            </div>
+            </Item>
           ))}
-        </div>
+        </RevealGroup>
       </section>
 
       {/* EDUCATION */}
       <section id="education">
-        <div className="fade-in">
+        <Reveal>
           <span className="section-label">{t.education.label}</span>
           <h2 className="section-title">{t.education.title}</h2>
-        </div>
-        <div className="edu-grid">
+        </Reveal>
+        <RevealGroup className="edu-grid" stagger={0.07}>
           {t.education.items.map((edu, i) => (
-            <div className="edu-card fade-in" key={i}>
+            <Item className="edu-card" key={i}>
               <div className="edu-info">
                 <div className="edu-degree">{edu.degree}</div>
                 <div className="edu-school">{edu.school}</div>
               </div>
               <div className="edu-year">{edu.year}</div>
-            </div>
+            </Item>
           ))}
-        </div>
+        </RevealGroup>
       </section>
 
       {/* PROJECTS */}
       <section id="projects">
-        <div className="fade-in">
+        <Reveal>
           <span className="section-label">{t.projects.label}</span>
           <h2 className="section-title">{t.projects.title}</h2>
-        </div>
-        <div className="projects-grid">
+        </Reveal>
+        <RevealGroup className="projects-grid">
           {t.projects.items.map((p, i) => (
-            <TiltCard className="project-card tilt fade-in" key={i}>
+            <TiltCard
+              className="project-card tilt"
+              variants={revealItem}
+              key={i}
+            >
               <div className="project-title">{p.title}</div>
               <p className="project-desc">{p.desc}</p>
             </TiltCard>
           ))}
-        </div>
+        </RevealGroup>
       </section>
 
       {/* RECOMMENDATIONS */}
       <section id="recommendations">
-        <div className="fade-in">
+        <Reveal>
           <span className="section-label">{t.recommendations.label}</span>
           <h2 className="section-title">{t.recommendations.title}</h2>
-        </div>
-        <div className="recommendations-grid">
+        </Reveal>
+        <RevealGroup className="recommendations-grid" stagger={0.1}>
           {t.recommendations.items.map((rec, i) => (
-            <blockquote className="recommendation-card fade-in" key={i}>
+            <Item as="blockquote" className="recommendation-card" key={i}>
               <p className="recommendation-text">{rec.text}</p>
               <footer className="recommendation-author">
                 <div className="recommendation-name">{rec.name}</div>
                 <div className="recommendation-role">{rec.role}</div>
               </footer>
-            </blockquote>
+            </Item>
           ))}
-        </div>
+        </RevealGroup>
       </section>
 
       {/* FOOTER */}
