@@ -615,7 +615,7 @@ export default function App() {
           </RevealGroup>
           <Item className="hero-cta">
             <a
-              href="https://www.linkedin.com/in/%C3%B3scar-s%C3%A1nchez-rueda-8573a4162/"
+              href="https://www.linkedin.com/in/oscar-sanchez-8573a4162/?skipRedirect=true"
               target="_blank"
               rel="noopener noreferrer"
               className="btn btn-primary"
@@ -780,7 +780,7 @@ export default function App() {
       <footer className="footer">
         <div className="footer-links">
           <a
-            href="https://www.linkedin.com/in/%C3%B3scar-s%C3%A1nchez-rueda-8573a4162/"
+            href="https://www.linkedin.com/in/oscar-sanchez-8573a4162/?skipRedirect=true"
             target="_blank"
             rel="noopener noreferrer"
           >

@@ -239,9 +239,9 @@ function drawSidebar(doc, photoBase64, lang) {
   doc.setTextColor(...COLORS.muted);
   doc.text("Madrid, Spain", 12, y);
   y += 5.5;
-  doc.text("linkedin.com/in/oscar-", 12, y);
+  doc.text("linkedin.com/in/", 12, y);
   y += 4.5;
-  doc.text("sanchez-rueda", 12, y);
+  doc.text("oscar-sanchez-8573a4162", 12, y);
   y += 10;
 
   // Languages
