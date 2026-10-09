@@ -2,21 +2,11 @@ import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { generateCV, generateCVen } from "./generateCV";
 import { Reveal, RevealGroup, Item, WordReveal, revealItem } from "./motion";
+import AskAgent from "./AskAgent";
 
 const prefersReducedMotion = () =>
   typeof window !== "undefined" &&
   window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-
-// Pill badges pop in with a touch of overshoot.
-const badgePop = {
-  hidden: { opacity: 0, scale: 0.6, y: 8 },
-  show: {
-    opacity: 1,
-    scale: 1,
-    y: 0,
-    transition: { duration: 0.45, ease: [0.34, 1.56, 0.64, 1] },
-  },
-};
 
 // Animated count-up that triggers when the card scrolls into view.
 function StatCard({ value, label }) {
@@ -105,6 +95,15 @@ function TiltCard({ className = "", children, forwardRef, variants, ...rest }) {
   );
 }
 
+// Stable ids the CV agent uses to point at a specific card.
+const slugify = (s) =>
+  s
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+
 // Grows the timeline fill line based on scroll position through the section.
 function useTimelineProgress() {
   const ref = useRef(null);
@@ -151,17 +150,7 @@ const i18n = {
       download: "Descargar CV",
     },
     hero: {
-      tagline:
-        "Me apasiona identificar casos de uso donde la IA avanzada genera impacto real. Combino ese perfil técnico con una vocación docente: disfruto formando y transmitiendo conocimiento a la próxima generación de ingenieros.",
-      badges: [
-        "Madrid, Spain",
-        "CTO AI2 Solutions",
-        "Profesor CUNEF",
-        "Ex-Head Data/Cloud/AI",
-        "Ex-BCG",
-        "Máster IA — UNIR",
-        "Telecom Engineer — UPM",
-      ],
+      role: "CTO @ AI2 Solutions · Profesor de ML en CUNEF",
       cta: "Ver trayectoria",
     },
     about: {
@@ -324,17 +313,7 @@ const i18n = {
       download: "Download CV",
     },
     hero: {
-      tagline:
-        "I love finding use cases where advanced AI creates real impact. I combine that technical drive with a passion for teaching and shaping the next generation of engineers.",
-      badges: [
-        "Madrid, Spain",
-        "CTO AI2 Solutions",
-        "CUNEF Professor",
-        "Ex-Head Data/Cloud/AI",
-        "Ex-BCG",
-        "MSc AI — UNIR",
-        "Telecom Engineer — UPM",
-      ],
+      role: "CTO @ AI2 Solutions · ML Professor at CUNEF",
       cta: "See my journey",
     },
     about: {
@@ -607,28 +586,22 @@ export default function App() {
       {/* HERO */}
       <section className="hero">
         <RevealGroup className="hero-content" stagger={0.12} amount={0.1}>
-          <Item className="hero-avatar-ring">
+          <Item className="hero-id">
             <img
               src="/foto.png"
               alt="Óscar Sánchez Rueda"
               className="hero-avatar"
-              width={140}
-              height={140}
+              width={56}
+              height={56}
             />
+            <span className="hero-role">{t.hero.role}</span>
           </Item>
-          <Item as="h1" className="hero-name hero-name--gradient">
+          <Item as="h1" className="hero-name">
             Óscar Sánchez Rueda
           </Item>
-          <Item as="p" className="hero-tagline">
-            {t.hero.tagline}
+          <Item className="hero-agent">
+            <AskAgent lang={lang} />
           </Item>
-          <RevealGroup className="hero-badges" stagger={0.05}>
-            {t.hero.badges.map((b) => (
-              <Item as="span" className="badge" variants={badgePop} key={b}>
-                {b}
-              </Item>
-            ))}
-          </RevealGroup>
           <Item className="hero-cta">
             <a
               href="https://www.linkedin.com/in/oscar-sanchez-8573a4162/?skipRedirect=true"
@@ -679,6 +652,7 @@ export default function App() {
               direction="left"
               amount={0.4}
               className={`timeline-item${exp.active ? " timeline-item--active" : ""}`}
+              data-agent-item={slugify(exp.company)}
               key={i}
             >
               <div className="timeline-header">
@@ -764,6 +738,7 @@ export default function App() {
             <TiltCard
               className="project-card tilt"
               variants={revealItem}
+              data-agent-item={slugify(p.title)}
               key={i}
             >
               <div className="project-title">

@@ -14,6 +14,7 @@
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
+    "@anthropic-ai/sdk": "^0.133.0",
     "@vitejs/plugin-react": "^6.0.1",
     "framer-motion": "^12.40.0",
     "jspdf": "^4.2.1",
