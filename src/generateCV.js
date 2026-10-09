@@ -98,14 +98,6 @@ const LANG = {
         name: "Sites Platform",
         desc: "Infraestructura propietaria de generaci\u00f3n y distribuci\u00f3n de contenido a escala con IA generativa y monetizaci\u00f3n integrada.",
       },
-      {
-        name: "TFE Director Toolkit",
-        desc: "Toolkit interactivo para direcci\u00f3n de TFMs en M\u00e1ster de IA (UNIR): r\u00fabricas, gu\u00edas e instrucciones.",
-      },
-      {
-        name: "Braingain.ai",
-        desc: "Landing corporativa para empresa de soluciones de IA aplicadas a m\u00faltiples industrias.",
-      },
     ],
     recTitle: "RECOMENDACIONES",
     recommendation: {
@@ -195,14 +187,6 @@ const LANG = {
       {
         name: "Sites Platform",
         desc: "Proprietary content generation and distribution infrastructure at scale with generative AI and integrated monetization.",
-      },
-      {
-        name: "TFE Director Toolkit",
-        desc: "Interactive toolkit for supervising MSc theses in AI Master's (UNIR): rubrics, guides and instructions.",
-      },
-      {
-        name: "Braingain.ai",
-        desc: "Corporate landing for an AI solutions company serving multiple industries.",
       },
     ],
     recTitle: "RECOMMENDATIONS",

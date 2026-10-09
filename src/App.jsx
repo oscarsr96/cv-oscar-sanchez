@@ -304,14 +304,6 @@ const i18n = {
           title: "Sites Platform",
           desc: "Infraestructura propietaria de generación y distribución de contenido a escala. Múltiples verticales, renderizado servidor, inteligencia artificial generativa y sistema de monetización integrado.",
         },
-        {
-          title: "TFE Director Toolkit",
-          desc: "Toolkit interactivo para la dirección de TFMs en el Máster de IA (UNIR): rúbricas de evaluación, guías interactivas e instrucciones. HTML + Vercel.",
-        },
-        {
-          title: "Braingain.ai",
-          desc: "Landing page corporativa para empresa de soluciones de inteligencia artificial aplicadas a múltiples industrias.",
-        },
       ],
     },
   },
@@ -478,14 +470,6 @@ const i18n = {
         {
           title: "Sites Platform",
           desc: "Proprietary content generation and distribution infrastructure at scale. Multiple verticals, server rendering, generative AI and integrated monetization.",
-        },
-        {
-          title: "TFE Director Toolkit",
-          desc: "Interactive toolkit for supervising MSc theses in the AI Master's program (UNIR): evaluation rubrics, interactive guides and instructions. HTML + Vercel.",
-        },
-        {
-          title: "Braingain.ai",
-          desc: "Corporate landing page for an AI solutions company serving multiple industries.",
         },
       ],
     },
