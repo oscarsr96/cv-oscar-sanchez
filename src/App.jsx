@@ -150,7 +150,7 @@ const i18n = {
       download: "Descargar CV",
     },
     hero: {
-      role: "CTO @ AI2 Solutions · Profesor de ML en CUNEF",
+      role: "CTO @ AI2 Solutions · Profesor en CUNEF",
       cta: "Ver trayectoria",
     },
     about: {
@@ -166,8 +166,8 @@ const i18n = {
       ),
       p2: (
         <>
-          Hoy compagino la <strong>docencia en CUNEF</strong> (Machine Learning
-          &amp; Deep Learning) con la <strong>dirección de TFMs en UNIR</strong>{" "}
+          Hoy compagino la <strong>docencia en CUNEF</strong> (Machine Learning,
+          Deep Learning, Cloud Computing y Big Data) con la <strong>dirección de TFMs en UNIR</strong>{" "}
           y el desarrollo de proyectos propios que combinan IA, cloud y
           producto. Cofundador de <strong>CDE Vallekas Basket</strong>, donde
           además he construido una plataforma educativa completa con tutor
@@ -205,14 +205,14 @@ const i18n = {
           active: true,
         },
         {
-          role: "ML/DL Professor",
+          role: "Profesor",
           company: "CUNEF Universidad",
           companyUrl:
             "https://www.cunef.edu/en/faculty-and-research/sanchez-rueda-oscar/",
           type: "Part-time",
           period: "Jun 2025 — Presente",
-          desc: "Profesor de Machine Learning y Deep Learning en una de las universidades de negocios más prestigiosas de Madrid. Diseño programas formativos que combinan teoría con aplicación real en industria.",
-          tags: ["Machine Learning", "Deep Learning", "Teaching", "Python"],
+          desc: "Profesor en una de las universidades de negocios más prestigiosas de Madrid, donde imparto Machine Learning, Deep Learning, Cloud Computing y Big Data. Diseño programas formativos que combinan teoría con aplicación real en industria.",
+          tags: ["Machine Learning", "Deep Learning", "Cloud Computing", "Big Data", "Teaching"],
           active: true,
         },
         {
@@ -313,7 +313,7 @@ const i18n = {
       download: "Download CV",
     },
     hero: {
-      role: "CTO @ AI2 Solutions · ML Professor at CUNEF",
+      role: "CTO @ AI2 Solutions · Professor at CUNEF",
       cta: "See my journey",
     },
     about: {
@@ -329,8 +329,8 @@ const i18n = {
       ),
       p2: (
         <>
-          Today I combine <strong>teaching at CUNEF</strong> (Machine Learning
-          &amp; Deep Learning) with{" "}
+          Today I combine <strong>teaching at CUNEF</strong> (Machine Learning,
+          Deep Learning, Cloud Computing and Big Data) with{" "}
           <strong>supervising MSc theses at UNIR</strong> and developing my own
           projects that blend AI, cloud and product. Co-founder of{" "}
           <strong>CDE Vallekas Basket</strong>, where I also built a full
@@ -368,14 +368,14 @@ const i18n = {
           active: true,
         },
         {
-          role: "ML/DL Professor",
+          role: "Professor",
           company: "CUNEF Universidad",
           companyUrl:
             "https://www.cunef.edu/en/faculty-and-research/sanchez-rueda-oscar/",
           type: "Part-time",
           period: "Jun 2025 — Present",
-          desc: "Machine Learning and Deep Learning professor at one of Madrid's most prestigious business universities. Designing curricula that bridge theory with real industry applications.",
-          tags: ["Machine Learning", "Deep Learning", "Teaching", "Python"],
+          desc: "Professor at one of Madrid's most prestigious business universities, teaching Machine Learning, Deep Learning, Cloud Computing and Big Data. Designing curricula that bridge theory with real industry applications.",
+          tags: ["Machine Learning", "Deep Learning", "Cloud Computing", "Big Data", "Teaching"],
           active: true,
         },
         {

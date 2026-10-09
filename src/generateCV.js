@@ -61,13 +61,13 @@ const LANG = {
         desc: "Direcci\u00f3n y evaluaci\u00f3n de Trabajos Fin de M\u00e1ster en programas de Inteligencia Artificial.",
       },
       {
-        role: "Profesor ML / Deep Learning",
+        role: "Profesor",
         company: "CUNEF Universidad",
         companyUrl:
           "https://www.cunef.edu/en/faculty-and-research/sanchez-rueda-oscar/",
         period: "Jun 2025 - Presente",
         color: COLORS.cunef,
-        desc: "Dise\u00f1o e impartici\u00f3n de programas formativos de Machine Learning y Deep Learning combinando teor\u00eda con aplicaci\u00f3n en industria.",
+        desc: "Docencia en Machine Learning, Deep Learning, Cloud Computing y Big Data, combinando teor\u00eda con aplicaci\u00f3n en industria.",
       },
       {
         role: "Head of Data / Cloud / AI",
@@ -156,13 +156,13 @@ const LANG = {
         desc: "Supervising and evaluating Master's theses in Artificial Intelligence programs.",
       },
       {
-        role: "ML / Deep Learning Professor",
+        role: "Professor",
         company: "CUNEF Universidad",
         companyUrl:
           "https://www.cunef.edu/en/faculty-and-research/sanchez-rueda-oscar/",
         period: "Jun 2025 - Present",
         color: COLORS.cunef,
-        desc: "Designing and delivering Machine Learning and Deep Learning curricula, bridging academic theory with real-world industry applications.",
+        desc: "Teaching Machine Learning, Deep Learning, Cloud Computing and Big Data, bridging academic theory with real-world industry applications.",
       },
       {
         role: "Head of Data / Cloud / AI",
@@ -347,7 +347,7 @@ function drawMain(doc, lang) {
   doc.setFontSize(10);
   doc.setTextColor(...COLORS.muted);
   doc.text(
-    "CTO @ AI2 Solutions  |  ML Professor  |  Telecom Engineer",
+    "CTO @ AI2 Solutions  |  Professor @ CUNEF  |  Telecom Engineer",
     x,
     y,
   );

@@ -25,10 +25,10 @@ Mar 2026 – present, part-time. [item id: unir]
 Supervises and evaluates Master's theses in Artificial Intelligence programs,
 guiding students through applied research projects.
 
-### Machine Learning / Deep Learning Professor — CUNEF Universidad
+### Professor — CUNEF Universidad
 Jun 2025 – present, part-time. [item id: cunef-universidad]
-Teaches Machine Learning and Deep Learning at one of Madrid's leading business
-universities. Designs curricula that combine theory with real industry use.
+Teaches Machine Learning, Deep Learning, Cloud Computing and Big Data at one
+of Madrid's leading business universities. Designs curricula that combine theory with real industry use.
 
 ### Head of Data / Cloud / AI — Ego Cogito
 Oct 2020 – Mar 2026 (5 years 6 months), full-time. [item id: ego-cogito]
