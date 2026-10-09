@@ -449,6 +449,7 @@ a:hover {
 
 .agent-actions {
   display: flex;
+  align-items: center;
   gap: 18px;
   margin-top: 12px;
 }
@@ -467,6 +468,18 @@ a:hover {
 
 .agent-link:hover {
   text-decoration: underline;
+}
+
+.agent-link--primary {
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.agent-link--primary:hover {
+  text-decoration: none;
+  opacity: 0.9;
 }
 
 .agent-disclaimer {

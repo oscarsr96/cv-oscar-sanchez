@@ -189,10 +189,7 @@ export default function AskAgent({ lang }) {
 
     setHistory([...messages, { role: "assistant", content: text }]);
     setStatus("done");
-    if (nav) {
-      setTarget(nav);
-      setTimeout(() => goToTarget(nav.section, nav.item), 900);
-    }
+    if (nav) setTarget(nav);
   }
 
   const onSubmit = (e) => {
@@ -292,7 +289,7 @@ export default function AskAgent({ lang }) {
               <div className="agent-actions">
                 {target && (
                   <button
-                    className="agent-link"
+                    className="agent-link agent-link--primary"
                     onClick={() => goToTarget(target.section, target.item)}
                   >
                     {t.goTo} ↓
