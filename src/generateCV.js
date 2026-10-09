@@ -7,6 +7,7 @@ const COLORS = {
   white: [255, 255, 255],
   sidebar: [240, 240, 248],
   sidebarText: [50, 50, 65],
+  ai2: [80, 70, 200],
   unir: [0, 86, 179],
   cunef: [210, 100, 20],
   ego: [100, 100, 110],
@@ -44,6 +45,14 @@ const LANG = {
     ],
     expTitle: "EXPERIENCIA",
     jobs: [
+      {
+        role: "CTO",
+        company: "AI2 Solutions",
+        companyUrl: "https://ai2solutions.es",
+        period: "Abr 2026 - Presente",
+        color: COLORS.ai2,
+        desc: "Estrategia tecnol\u00f3gica de un estudio de desarrollo con IA: dise\u00f1o y puesta en producci\u00f3n de agentes de IA para empresas.",
+      },
       {
         role: "TFM Director",
         company: "UNIR",
@@ -134,6 +143,14 @@ const LANG = {
     ],
     expTitle: "EXPERIENCE",
     jobs: [
+      {
+        role: "CTO",
+        company: "AI2 Solutions",
+        companyUrl: "https://ai2solutions.es",
+        period: "Apr 2026 - Present",
+        color: COLORS.ai2,
+        desc: "Technology strategy at an AI development studio: designing and shipping AI agents for businesses to production.",
+      },
       {
         role: "MSc Thesis Director",
         company: "UNIR",
@@ -416,6 +433,14 @@ function drawMain(doc, lang) {
   y += 9;
 
   t.projects.forEach((p) => {
+    doc.setFontSize(8.5);
+    const projLines = doc.splitTextToSize(p.desc, maxW - 6);
+    if (y + 5 + projLines.length * 4 > 285) {
+      doc.addPage();
+      drawSidebarBackground(doc);
+      y = 20;
+    }
+
     doc.setFont("helvetica", "bold");
     doc.setFontSize(10);
     doc.setTextColor(...COLORS.text);

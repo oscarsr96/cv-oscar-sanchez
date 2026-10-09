@@ -186,7 +186,7 @@ const i18n = {
       ),
       stats: [
         { number: "+7", label: "Años exp." },
-        { number: "3", label: "Empresas" },
+        { number: "4", label: "Empresas" },
         { number: "2", label: "Roles académicos" },
         { number: "C1", label: "Cambridge" },
       ],
@@ -195,6 +195,16 @@ const i18n = {
       label: "Experiencia",
       title: "Trayectoria profesional",
       items: [
+        {
+          role: "CTO",
+          company: "AI2 Solutions",
+          companyUrl: "https://ai2solutions.es",
+          type: "Full-time",
+          period: "Abr 2026 — Presente",
+          desc: "Lidero la estrategia tecnológica de un estudio de desarrollo con IA en Madrid: diseño y puesta en producción de agentes de IA para empresas (atención por WhatsApp, CRM inteligente, automatización de documentos y operaciones).",
+          tags: ["AI Agents", "LLMs", "Architecture", "Leadership"],
+          active: true,
+        },
         {
           role: "TFM Director",
           company: "UNIR",
@@ -351,7 +361,7 @@ const i18n = {
       ),
       stats: [
         { number: "+7", label: "Years exp." },
-        { number: "3", label: "Companies" },
+        { number: "4", label: "Companies" },
         { number: "2", label: "Academic roles" },
         { number: "C1", label: "Cambridge" },
       ],
@@ -360,6 +370,16 @@ const i18n = {
       label: "Experience",
       title: "Professional journey",
       items: [
+        {
+          role: "CTO",
+          company: "AI2 Solutions",
+          companyUrl: "https://ai2solutions.es",
+          type: "Full-time",
+          period: "Apr 2026 — Present",
+          desc: "Leading technology strategy at a Madrid-based AI development studio: designing and shipping AI agents for businesses to production (WhatsApp support, smart CRM, document and operations automation).",
+          tags: ["AI Agents", "LLMs", "Architecture", "Leadership"],
+          active: true,
+        },
         {
           role: "MSc Thesis Director",
           company: "UNIR",
