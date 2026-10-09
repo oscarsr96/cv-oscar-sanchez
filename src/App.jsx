@@ -119,7 +119,7 @@ const i18n = {
       title: "De las Telecomunicaciones a la IA",
       p1: (
         <>
-          Con <strong>+7 años de experiencia</strong> en tecnología, he
+          Con <strong>+8 años de experiencia</strong> en tecnología, he
           transitado desde la consultoría estratégica en <strong>BCG</strong>{" "}
           hasta liderar equipos de datos y cloud en <strong>Ego Cogito</strong>,
           donde crecí de Data Engineer a Head del departamento en solo 15 meses.
@@ -136,7 +136,7 @@ const i18n = {
         </>
       ),
       stats: [
-        { kind: "years", number: "+7", label: "Años exp.", from: 2018, to: 2026, todayLabel: "Hoy" },
+        { kind: "years", number: "+8", label: "Años exp.", from: 2018, to: 2026, todayLabel: "Hoy" },
         { kind: "companies", number: "4", label: "Empresas", items: COMPANIES },
         { kind: "academic", number: "2", label: "Roles académicos", items: ["CUNEF", "UNIR"] },
         { kind: "level", number: "C1", label: "Cambridge" },
@@ -282,7 +282,7 @@ const i18n = {
       title: "From Telecom to AI",
       p1: (
         <>
-          With <strong>7+ years of experience</strong> in technology, I
+          With <strong>8+ years of experience</strong> in technology, I
           transitioned from strategic consulting at <strong>BCG</strong> to
           leading data and cloud teams at <strong>Ego Cogito</strong>, where I
           grew from Data Engineer to Head of department in just 15 months.
@@ -299,7 +299,7 @@ const i18n = {
         </>
       ),
       stats: [
-        { kind: "years", number: "+7", label: "Years exp.", from: 2018, to: 2026, todayLabel: "Today" },
+        { kind: "years", number: "+8", label: "Years exp.", from: 2018, to: 2026, todayLabel: "Today" },
         { kind: "companies", number: "4", label: "Companies", items: COMPANIES },
         { kind: "academic", number: "2", label: "Academic roles", items: ["CUNEF", "UNIR"] },
         { kind: "level", number: "C1", label: "Cambridge" },

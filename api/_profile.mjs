@@ -5,7 +5,7 @@ export const PROFILE = `
 # Óscar Sánchez Rueda
 
 Based in Madrid, Spain. Telecommunications Engineer (UPM) with a Master's in
-Artificial Intelligence (UNIR). 7+ years of experience in technology, moving
+Artificial Intelligence (UNIR). 8+ years of experience in technology, moving
 from strategy consulting at BCG to leading data and cloud teams, and today
 CTO of an AI development studio. Spanish (native), English (C1 Cambridge).
 
