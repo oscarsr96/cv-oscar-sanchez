@@ -155,6 +155,7 @@ const i18n = {
         "Me apasiona identificar casos de uso donde la IA avanzada genera impacto real. Combino ese perfil técnico con una vocación docente: disfruto formando y transmitiendo conocimiento a la próxima generación de ingenieros.",
       badges: [
         "Madrid, Spain",
+        "CTO AI2 Solutions",
         "Profesor CUNEF",
         "Ex-Head Data/Cloud/AI",
         "Ex-BCG",
@@ -327,6 +328,7 @@ const i18n = {
         "I love finding use cases where advanced AI creates real impact. I combine that technical drive with a passion for teaching and shaping the next generation of engineers.",
       badges: [
         "Madrid, Spain",
+        "CTO AI2 Solutions",
         "CUNEF Professor",
         "Ex-Head Data/Cloud/AI",
         "Ex-BCG",
