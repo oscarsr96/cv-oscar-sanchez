@@ -87,6 +87,11 @@ const LANG = {
     projTitle: "PROYECTOS",
     projects: [
       {
+        name: "Control Tower",
+        url: "https://controltower.es",
+        desc: "Software de control de rentabilidad para constructoras: agente de IA que procesa facturas, sem\u00e1foro y margen previsto por obra.",
+      },
+      {
         name: "VKB Academy",
         desc: "Plataforma educativa completa (LMS) para club de baloncesto: cursos, ex\u00e1menes, certificados, tutor IA, gamificaci\u00f3n.",
       },
@@ -176,6 +181,11 @@ const LANG = {
     ],
     projTitle: "PROJECTS",
     projects: [
+      {
+        name: "Control Tower",
+        url: "https://controltower.es",
+        desc: "Profitability control software for construction companies: AI agent that processes invoices, traffic-light status and projected margin per site.",
+      },
       {
         name: "VKB Academy",
         desc: "Full-featured LMS for a basketball club: courses, exams, certificates, AI tutor, and gamification system.",
@@ -429,6 +439,9 @@ function drawMain(doc, lang) {
     doc.setFontSize(10);
     doc.setTextColor(...COLORS.text);
     doc.text(p.name, x + 2, y);
+    if (p.url) {
+      doc.link(x + 2, y - 3.5, doc.getTextWidth(p.name), 5, { url: p.url });
+    }
     y += 5;
     doc.setFont("helvetica", "normal");
     doc.setFontSize(8.5);

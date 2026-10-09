@@ -293,6 +293,11 @@ const i18n = {
       title: "Lo que construyo",
       items: [
         {
+          title: "Control Tower",
+          url: "https://controltower.es",
+          desc: "Software de control de rentabilidad para empresas de construcción: un agente de IA lee las facturas del correo, cada obra tiene semáforo y margen previsto a fin de obra, y el presupuesto se compara con lo gastado y comprometido.",
+        },
+        {
           title: "VKB Academy",
           desc: "Plataforma educativa completa (LMS) para un club de baloncesto: cursos, exámenes, certificados, tutor IA, gamificación. NestJS + React + Prisma + PostgreSQL.",
         },
@@ -459,6 +464,11 @@ const i18n = {
       label: "Projects",
       title: "What I build",
       items: [
+        {
+          title: "Control Tower",
+          url: "https://controltower.es",
+          desc: "Profitability control software for construction companies: an AI agent reads invoices from email, every site gets a traffic-light status and a projected final margin, and the budget is compared against spent and committed costs.",
+        },
         {
           title: "VKB Academy",
           desc: "Full-featured LMS for a basketball club: courses, exams, certificates, AI tutor, gamification. NestJS + React + Prisma + PostgreSQL.",
@@ -754,7 +764,15 @@ export default function App() {
               variants={revealItem}
               key={i}
             >
-              <div className="project-title">{p.title}</div>
+              <div className="project-title">
+                {p.url ? (
+                  <a href={p.url} target="_blank" rel="noopener noreferrer">
+                    {p.title}
+                  </a>
+                ) : (
+                  p.title
+                )}
+              </div>
               <p className="project-desc">{p.desc}</p>
             </TiltCard>
           ))}
