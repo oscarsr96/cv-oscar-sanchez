@@ -3,58 +3,11 @@ import { motion } from "framer-motion";
 import { generateCV, generateCVen } from "./generateCV";
 import { Reveal, RevealGroup, Item, WordReveal, revealItem } from "./motion";
 import AskAgent from "./AskAgent";
+import Kpis from "./Kpis";
 
 const prefersReducedMotion = () =>
   typeof window !== "undefined" &&
   window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-
-// Animated count-up that triggers when the card scrolls into view.
-function StatCard({ value, label }) {
-  const ref = useRef(null);
-  const [display, setDisplay] = useState(value);
-  const match = String(value).match(/^(\D*)(\d+)(\D*)$/);
-
-  useEffect(() => {
-    if (!match) return;
-    const target = parseInt(match[2], 10);
-    const [, prefix, , suffix] = match;
-    if (prefersReducedMotion()) {
-      setDisplay(`${prefix}${target}${suffix}`);
-      return;
-    }
-    setDisplay(`${prefix}0${suffix}`);
-    let raf;
-    let started = false;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (!entries[0].isIntersecting || started) return;
-        started = true;
-        const duration = 1100;
-        const start = performance.now();
-        const tick = (now) => {
-          const p = Math.min((now - start) / duration, 1);
-          const eased = 1 - Math.pow(1 - p, 3);
-          setDisplay(`${prefix}${Math.round(eased * target)}${suffix}`);
-          if (p < 1) raf = requestAnimationFrame(tick);
-        };
-        raf = requestAnimationFrame(tick);
-      },
-      { threshold: 0.4 },
-    );
-    if (ref.current) observer.observe(ref.current);
-    return () => {
-      observer.disconnect();
-      cancelAnimationFrame(raf);
-    };
-  }, [value]);
-
-  return (
-    <TiltCard forwardRef={ref} className="stat-card tilt" variants={revealItem}>
-      <div className="stat-number">{display}</div>
-      <div className="stat-label">{label}</div>
-    </TiltCard>
-  );
-}
 
 // Card that tilts in 3D toward the cursor and shows a glow that follows it.
 // Renders a motion.div so it can also participate in stagger reveals.
@@ -138,6 +91,14 @@ function useTimelineProgress() {
   return ref;
 }
 
+// Companies behind the "4" KPI, in chronological order.
+const COMPANIES = [
+  { name: "Boston Consulting Group", color: "#008c41" },
+  { name: "Ego Cogito", color: "#64646e" },
+  { name: "CUNEF Universidad", color: "#d26414" },
+  { name: "AI2 Solutions", color: "#5046c8" },
+];
+
 const i18n = {
   es: {
     nav: {
@@ -175,10 +136,10 @@ const i18n = {
         </>
       ),
       stats: [
-        { number: "+7", label: "Años exp." },
-        { number: "4", label: "Empresas" },
-        { number: "2", label: "Roles académicos" },
-        { number: "C1", label: "Cambridge" },
+        { kind: "years", number: "+7", label: "Años exp.", from: 2018, to: 2026, todayLabel: "Hoy" },
+        { kind: "companies", number: "4", label: "Empresas", items: COMPANIES },
+        { kind: "academic", number: "2", label: "Roles académicos", items: ["CUNEF", "UNIR"] },
+        { kind: "level", number: "C1", label: "Cambridge" },
       ],
     },
     experience: {
@@ -338,10 +299,10 @@ const i18n = {
         </>
       ),
       stats: [
-        { number: "+7", label: "Years exp." },
-        { number: "4", label: "Companies" },
-        { number: "2", label: "Academic roles" },
-        { number: "C1", label: "Cambridge" },
+        { kind: "years", number: "+7", label: "Years exp.", from: 2018, to: 2026, todayLabel: "Today" },
+        { kind: "companies", number: "4", label: "Companies", items: COMPANIES },
+        { kind: "academic", number: "2", label: "Academic roles", items: ["CUNEF", "UNIR"] },
+        { kind: "level", number: "C1", label: "Cambridge" },
       ],
     },
     experience: {
@@ -629,11 +590,9 @@ export default function App() {
             <WordReveal>{t.about.p1}</WordReveal>
             <WordReveal>{t.about.p2}</WordReveal>
           </div>
-          <RevealGroup className="about-stats">
-            {t.about.stats.map((s) => (
-              <StatCard value={s.number} label={s.label} key={s.label} />
-            ))}
-          </RevealGroup>
+          <div className="about-stats">
+            <Kpis items={t.about.stats} />
+          </div>
         </div>
       </section>
 
