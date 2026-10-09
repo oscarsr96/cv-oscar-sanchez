@@ -353,7 +353,7 @@ function drawMain(doc, lang) {
   doc.setFontSize(10);
   doc.setTextColor(...COLORS.muted);
   doc.text(
-    "Head of Data / Cloud / AI  |  ML Professor  |  Telecom Engineer",
+    "CTO @ AI2 Solutions  |  ML Professor  |  Telecom Engineer",
     x,
     y,
   );
