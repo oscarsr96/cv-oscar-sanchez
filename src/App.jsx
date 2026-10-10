@@ -127,9 +127,9 @@ const i18n = {
       ),
       p2: (
         <>
-          Hoy compagino la <strong>docencia en CUNEF</strong> (Machine Learning,
-          Deep Learning, Cloud Computing y Big Data) con la <strong>dirección de TFMs en UNIR</strong>{" "}
-          y el desarrollo de proyectos propios que combinan IA, cloud y
+          Hoy soy <strong>CTO de AI2 Solutions</strong> y compagino la{" "}
+          <strong>docencia en CUNEF</strong> (Machine Learning, Deep Learning,
+          Cloud Computing y Big Data) con el desarrollo de proyectos propios que combinan IA, cloud y
           producto. Cofundador de <strong>CDE Vallekas Basket</strong>, donde
           además he construido una plataforma educativa completa con tutor
           virtual IA.
@@ -157,15 +157,6 @@ const i18n = {
           active: true,
         },
         {
-          role: "TFM Director",
-          company: "UNIR",
-          type: "Part-time",
-          period: "Mar 2026 — Presente",
-          desc: "Dirijo y evalúo Trabajos Fin de Máster en programas de Inteligencia Artificial, guiando a alumnos en sus proyectos de investigación aplicada.",
-          tags: ["AI Research", "Mentoring", "Academic Review"],
-          active: true,
-        },
-        {
           role: "Profesor",
           company: "CUNEF Universidad",
           companyUrl:
@@ -175,6 +166,15 @@ const i18n = {
           desc: "Profesor en una de las universidades de negocios más prestigiosas de Madrid, donde imparto Machine Learning, Deep Learning, Cloud Computing y Big Data. Diseño programas formativos que combinan teoría con aplicación real en industria.",
           tags: ["Machine Learning", "Deep Learning", "Cloud Computing", "Big Data", "Teaching"],
           active: true,
+        },
+        {
+          role: "TFM Director",
+          company: "UNIR",
+          type: "Part-time",
+          period: "Mar 2026 — Sep 2026",
+          desc: "Dirigí y evalué Trabajos Fin de Máster en programas de Inteligencia Artificial, guiando a alumnos en sus proyectos de investigación aplicada.",
+          tags: ["AI Research", "Mentoring", "Academic Review"],
+          active: false,
         },
         {
           role: "Head of Data / Cloud / AI",
@@ -290,9 +290,9 @@ const i18n = {
       ),
       p2: (
         <>
-          Today I combine <strong>teaching at CUNEF</strong> (Machine Learning,
-          Deep Learning, Cloud Computing and Big Data) with{" "}
-          <strong>supervising MSc theses at UNIR</strong> and developing my own
+          Today I am <strong>CTO at AI2 Solutions</strong> and combine{" "}
+          <strong>teaching at CUNEF</strong> (Machine Learning, Deep Learning,
+          Cloud Computing and Big Data) with developing my own
           projects that blend AI, cloud and product. Co-founder of{" "}
           <strong>CDE Vallekas Basket</strong>, where I also built a full
           educational platform with an AI virtual tutor.
@@ -320,15 +320,6 @@ const i18n = {
           active: true,
         },
         {
-          role: "MSc Thesis Director",
-          company: "UNIR",
-          type: "Part-time",
-          period: "Mar 2026 — Present",
-          desc: "Supervising and evaluating Master's theses in Artificial Intelligence programs, guiding students through applied research projects.",
-          tags: ["AI Research", "Mentoring", "Academic Review"],
-          active: true,
-        },
-        {
           role: "Professor",
           company: "CUNEF Universidad",
           companyUrl:
@@ -338,6 +329,15 @@ const i18n = {
           desc: "Professor at one of Madrid's most prestigious business universities, teaching Machine Learning, Deep Learning, Cloud Computing and Big Data. Designing curricula that bridge theory with real industry applications.",
           tags: ["Machine Learning", "Deep Learning", "Cloud Computing", "Big Data", "Teaching"],
           active: true,
+        },
+        {
+          role: "MSc Thesis Director",
+          company: "UNIR",
+          type: "Part-time",
+          period: "Mar 2026 — Sep 2026",
+          desc: "Supervised and evaluated Master's theses in Artificial Intelligence programs, guiding students through applied research projects.",
+          tags: ["AI Research", "Mentoring", "Academic Review"],
+          active: false,
         },
         {
           role: "Head of Data / Cloud / AI",

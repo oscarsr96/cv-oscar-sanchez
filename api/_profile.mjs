@@ -20,15 +20,15 @@ ships AI agents for businesses to production: WhatsApp customer support, smart
 CRM, document management and operations automation, lead capture, quoting and
 follow-up agents, internal assistants and email bots.
 
-### MSc Thesis (TFM) Director — UNIR
-Mar 2026 – present, part-time. [item id: unir]
-Supervises and evaluates Master's theses in Artificial Intelligence programs,
-guiding students through applied research projects.
-
 ### Professor — CUNEF Universidad
 Jun 2025 – present, part-time. [item id: cunef-universidad]
 Teaches Machine Learning, Deep Learning, Cloud Computing and Big Data at one
 of Madrid's leading business universities. Designs curricula that combine theory with real industry use.
+
+### MSc Thesis (TFM) Director — UNIR
+Mar 2026 – Sep 2026, part-time (finished). [item id: unir]
+Supervised and evaluated Master's theses in Artificial Intelligence programs,
+guiding students through applied research projects.
 
 ### Head of Data / Cloud / AI — Ego Cogito
 Oct 2020 – Mar 2026 (5 years 6 months), full-time. [item id: ego-cogito]

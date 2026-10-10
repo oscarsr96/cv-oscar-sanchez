@@ -54,13 +54,6 @@ const LANG = {
         desc: "Estrategia tecnol\u00f3gica de un estudio de desarrollo con IA: dise\u00f1o y puesta en producci\u00f3n de agentes de IA para empresas.",
       },
       {
-        role: "TFM Director",
-        company: "UNIR",
-        period: "Mar 2026 - Presente",
-        color: COLORS.unir,
-        desc: "Direcci\u00f3n y evaluaci\u00f3n de Trabajos Fin de M\u00e1ster en programas de Inteligencia Artificial.",
-      },
-      {
         role: "Profesor",
         company: "CUNEF Universidad",
         companyUrl:
@@ -68,6 +61,13 @@ const LANG = {
         period: "Jun 2025 - Presente",
         color: COLORS.cunef,
         desc: "Docencia en Machine Learning, Deep Learning, Cloud Computing y Big Data, combinando teor\u00eda con aplicaci\u00f3n en industria.",
+      },
+      {
+        role: "TFM Director",
+        company: "UNIR",
+        period: "Mar 2026 - Sep 2026",
+        color: COLORS.unir,
+        desc: "Direcci\u00f3n y evaluaci\u00f3n de Trabajos Fin de M\u00e1ster en programas de Inteligencia Artificial.",
       },
       {
         role: "Head of Data / Cloud / AI",
@@ -149,13 +149,6 @@ const LANG = {
         desc: "Technology strategy at an AI development studio: designing and shipping AI agents for businesses to production.",
       },
       {
-        role: "MSc Thesis Director",
-        company: "UNIR",
-        period: "Mar 2026 - Present",
-        color: COLORS.unir,
-        desc: "Supervising and evaluating Master's theses in Artificial Intelligence programs.",
-      },
-      {
         role: "Professor",
         company: "CUNEF Universidad",
         companyUrl:
@@ -163,6 +156,13 @@ const LANG = {
         period: "Jun 2025 - Present",
         color: COLORS.cunef,
         desc: "Teaching Machine Learning, Deep Learning, Cloud Computing and Big Data, bridging academic theory with real-world industry applications.",
+      },
+      {
+        role: "MSc Thesis Director",
+        company: "UNIR",
+        period: "Mar 2026 - Sep 2026",
+        color: COLORS.unir,
+        desc: "Supervising and evaluating Master's theses in Artificial Intelligence programs.",
       },
       {
         role: "Head of Data / Cloud / AI",
