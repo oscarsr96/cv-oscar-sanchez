@@ -210,3 +210,126 @@ function Word({ children, progress, range, bold }) {
     </motion.span>
   );
 }
+
+// Card whose own reveal cascades into its children: content settles in after
+// the box lands, so the card reads as assembling rather than appearing whole.
+// Transform strings (not x/y shorthands) keep it on the compositor.
+export const cardItem = {
+  hidden: { opacity: 0, transform: "translateY(22px)", filter: "blur(8px)" },
+  show: {
+    opacity: 1,
+    transform: "translateY(0px)",
+    filter: "blur(0px)",
+    transition: {
+      duration: 0.55,
+      ease: EASE,
+      staggerChildren: 0.06,
+      delayChildren: 0.12,
+    },
+  },
+};
+
+const cardFromLeft = {
+  hidden: { ...cardItem.hidden, transform: "translateX(-28px)" },
+  show: { ...cardItem.show, transform: "translateX(0px)" },
+};
+
+// Children of a card: short rise + fade.
+export const innerItem = {
+  hidden: { opacity: 0, transform: "translateY(8px)" },
+  show: {
+    opacity: 1,
+    transform: "translateY(0px)",
+    transition: { duration: 0.4, ease: EASE },
+  },
+};
+
+// Pills and tags: pop in from slightly smaller (never from scale 0).
+export const pillItem = {
+  hidden: { opacity: 0, transform: "scale(0.92)" },
+  show: {
+    opacity: 1,
+    transform: "scale(1)",
+    transition: { duration: 0.3, ease: EASE },
+  },
+};
+
+// Lines and bars that draw from their left edge.
+export const drawItem = {
+  hidden: { transform: "scaleX(0)" },
+  show: {
+    transform: "scaleX(1)",
+    transition: { duration: 0.8, ease: EASE },
+  },
+};
+
+// Dots that land with a little give.
+export const dotItem = {
+  hidden: { opacity: 0, transform: "scale(0.5)" },
+  show: {
+    opacity: 1,
+    transform: "scale(1)",
+    transition: { type: "spring", duration: 0.5, bounce: 0.3 },
+  },
+};
+
+// Standalone viewport-triggered card (for lists without a RevealGroup).
+export function RevealCard({
+  children,
+  direction = "up",
+  amount = 0.3,
+  as = "div",
+  className,
+  ...rest
+}) {
+  const reduce = useReducedMotion();
+  const Tag = motion[as] ?? motion.div;
+
+  if (reduce) {
+    const Plain = as;
+    return (
+      <Plain className={className} {...rest}>
+        {children}
+      </Plain>
+    );
+  }
+
+  return (
+    <Tag
+      className={className}
+      initial="hidden"
+      whileInView="show"
+      viewport={{ once: true, amount, margin: "0px 0px -80px 0px" }}
+      variants={direction === "left" ? cardFromLeft : cardItem}
+      {...rest}
+    >
+      {children}
+    </Tag>
+  );
+}
+
+// Element that drifts against the scroll while its card crosses the viewport.
+export function Parallax({ children, distance = 24, className }) {
+  const ref = useRef(null);
+  const reduce = useReducedMotion();
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start end", "end start"],
+  });
+  const transform = useTransform(
+    scrollYProgress,
+    [0, 1],
+    [`translateY(${distance}px)`, `translateY(${-distance}px)`]
+  );
+
+  return (
+    <motion.span
+      ref={ref}
+      className={className}
+      style={reduce ? undefined : { transform }}
+      aria-hidden="true"
+    >
+      {children}
+    </motion.span>
+  );
+}

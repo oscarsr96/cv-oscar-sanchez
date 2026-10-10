@@ -804,11 +804,12 @@ section {
   border-radius: var(--radius-card);
   box-shadow: var(--shadow-md);
   margin-bottom: 16px;
-  transition: all 200ms var(--ease);
+  transition:
+    box-shadow 200ms var(--ease),
+    translate 200ms var(--ease);
 }
 
-.timeline-item::before {
-  content: "";
+.timeline-dot {
   position: absolute;
   left: -34px;
   top: 38px;
@@ -820,7 +821,7 @@ section {
   box-shadow: 0 0 0 4px var(--color-base);
 }
 
-.timeline-item--active::before {
+.timeline-item--active .timeline-dot {
   background: var(--color-primary);
   border-color: var(--color-primary);
   animation: dot-pulse 2.4s ease-in-out infinite;
@@ -840,9 +841,14 @@ section {
   }
 }
 
-.timeline-item:hover {
-  box-shadow: var(--shadow-lg);
-  transform: translateY(-2px);
+@media (hover: hover) and (pointer: fine) {
+  .timeline-item:hover,
+  .skill-category:hover,
+  .edu-card:hover,
+  .recommendation-card:hover {
+    box-shadow: var(--shadow-lg);
+    translate: 0 -3px;
+  }
 }
 
 .timeline-item:last-child {
@@ -892,6 +898,47 @@ a.timeline-company:hover {
   line-height: 1.7;
 }
 
+/* Role span on a shared 2018 → today axis */
+.span-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  max-width: 320px;
+  margin-bottom: 14px;
+}
+
+.span-track {
+  position: relative;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--color-accent-bg);
+}
+
+.span-seg {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-radius: inherit;
+  background: var(--color-secondary);
+  transform-origin: left;
+}
+
+.span-seg--active {
+  background: linear-gradient(
+    90deg,
+    var(--color-secondary),
+    var(--color-primary)
+  );
+}
+
+.span-labels {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--color-muted);
+}
+
 .timeline-tags {
   display: flex;
   flex-wrap: wrap;
@@ -900,6 +947,7 @@ a.timeline-company:hover {
 }
 
 .tag {
+  display: inline-block;
   padding: 4px 12px;
   border-radius: 999px;
   font-size: 12px;
@@ -925,12 +973,9 @@ a.timeline-company:hover {
   border-radius: var(--radius-card);
   padding: 28px;
   box-shadow: var(--shadow-md);
-  transition: all 200ms var(--ease);
-}
-
-.skill-category:hover {
-  box-shadow: var(--shadow-lg);
-  transform: translateY(-2px);
+  transition:
+    box-shadow 200ms var(--ease),
+    translate 200ms var(--ease);
 }
 
 .skill-cat-title {
@@ -949,6 +994,7 @@ a.timeline-company:hover {
 }
 
 .skill-pill {
+  display: inline-block;
   padding: 5px 14px;
   border-radius: 999px;
   font-size: 13px;
@@ -956,7 +1002,10 @@ a.timeline-company:hover {
   background: var(--color-base);
   color: var(--color-on-surface);
   border: 1px solid var(--color-border);
-  transition: all 200ms var(--ease);
+  transition:
+    border-color 200ms var(--ease),
+    color 200ms var(--ease),
+    background 200ms var(--ease);
 }
 
 .skill-pill:hover {
@@ -973,6 +1022,8 @@ a.timeline-company:hover {
 }
 
 .edu-card {
+  position: relative;
+  overflow: hidden;
   background: var(--color-surface);
   border-radius: var(--radius-card);
   padding: 28px 32px;
@@ -980,12 +1031,24 @@ a.timeline-company:hover {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  transition: all 200ms var(--ease);
+  transition:
+    box-shadow 200ms var(--ease),
+    translate 200ms var(--ease);
 }
 
-.edu-card:hover {
-  box-shadow: var(--shadow-lg);
-  transform: translateY(-2px);
+/* Accent line drawn across the top edge as a card lands */
+.card-accent {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(
+    90deg,
+    var(--color-primary),
+    var(--color-secondary)
+  );
+  transform-origin: left;
 }
 
 .edu-info {
@@ -1026,11 +1089,50 @@ a.timeline-company:hover {
   border-radius: var(--radius-card);
   padding: 32px;
   box-shadow: var(--shadow-md);
-  transition: all 200ms var(--ease);
 }
 
-.project-card:hover {
-  box-shadow: var(--shadow-lg);
+.tilt-cell {
+  display: flex;
+}
+
+.tilt-cell > .project-card {
+  flex: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .project-card:hover {
+    box-shadow: var(--shadow-lg);
+  }
+}
+
+/* Oversized index that drifts against the scroll */
+.project-index {
+  position: absolute;
+  top: 14px;
+  right: 20px;
+  font-family: var(--font-display);
+  z-index: 0;
+  font-size: 56px;
+  font-weight: 700;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--color-border);
+  pointer-events: none;
+  user-select: none;
+}
+
+.project-arrow {
+  display: inline-block;
+  margin-left: 4px;
+  font-size: 0.8em;
+  color: var(--color-primary);
+  transition: transform 200ms var(--ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .project-title a:hover .project-arrow {
+    transform: translate(3px, -3px);
+  }
 }
 
 /* ---- 3D TILT + CURSOR GLOW ---- */
@@ -1079,6 +1181,12 @@ a.timeline-company:hover {
   border-bottom: 1px solid currentColor;
 }
 
+.project-title,
+.project-desc {
+  position: relative;
+  z-index: 1;
+}
+
 .project-title a:hover {
   color: var(--color-primary);
 }
@@ -1097,17 +1205,27 @@ a.timeline-company:hover {
 }
 
 .recommendation-card {
+  position: relative;
   background: var(--color-surface);
   border-radius: var(--radius-card);
   padding: 32px;
   box-shadow: var(--shadow-md);
   border-left: 3px solid var(--color-secondary);
-  transition: all 200ms var(--ease);
+  transition:
+    box-shadow 200ms var(--ease),
+    translate 200ms var(--ease);
 }
 
-.recommendation-card:hover {
-  box-shadow: var(--shadow-lg);
-  transform: translateY(-2px);
+.recommendation-mark {
+  position: absolute;
+  top: 6px;
+  right: 24px;
+  font-family: var(--font-display);
+  font-size: 96px;
+  line-height: 1;
+  color: var(--color-accent-bg);
+  pointer-events: none;
+  user-select: none;
 }
 
 .recommendation-text {
@@ -1116,17 +1234,6 @@ a.timeline-company:hover {
   line-height: 1.75;
   font-style: italic;
   margin-bottom: 20px;
-}
-
-.recommendation-text::before {
-  content: "\201C";
-  font-family: var(--font-display);
-  font-size: 48px;
-  color: var(--color-secondary);
-  opacity: 0.3;
-  line-height: 0;
-  vertical-align: -16px;
-  margin-right: 4px;
 }
 
 .recommendation-author {
@@ -1238,8 +1345,14 @@ a.timeline-company:hover {
   .agent-dot,
   .agent-caret,
   .agent-highlight,
-  .timeline-item--active::before {
+  .timeline-item--active .timeline-dot {
     animation: none !important;
+  }
+  .timeline-item,
+  .skill-category,
+  .edu-card,
+  .recommendation-card {
+    translate: none !important;
   }
   .tilt {
     transform: none !important;

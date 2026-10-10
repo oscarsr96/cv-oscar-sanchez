@@ -1,7 +1,19 @@
 import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { generateCV, generateCVen } from "./generateCV";
-import { Reveal, RevealGroup, Item, WordReveal, revealItem } from "./motion";
+import {
+  Reveal,
+  RevealGroup,
+  RevealCard,
+  Item,
+  WordReveal,
+  Parallax,
+  cardItem,
+  innerItem,
+  pillItem,
+  drawItem,
+  dotItem,
+} from "./motion";
 import AskAgent from "./AskAgent";
 import Kpis from "./Kpis";
 
@@ -35,15 +47,15 @@ function TiltCard({ className = "", children, forwardRef, variants, ...rest }) {
   };
 
   return (
-    <motion.div
-      ref={ref}
-      className={className}
-      variants={variants}
-      onMouseMove={onMove}
-      onMouseLeave={onLeave}
-      {...rest}
-    >
-      {children}
+    <motion.div className="tilt-cell" variants={variants} {...rest}>
+      <div
+        ref={ref}
+        className={className}
+        onMouseMove={onMove}
+        onMouseLeave={onLeave}
+      >
+        {children}
+      </div>
     </motion.div>
   );
 }
@@ -56,6 +68,42 @@ const slugify = (s) =>
     .replace(/[\u0300-\u036f]/g, "")
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "");
+
+// Position of a role on a shared 2018 → today axis, so each card shows where
+// it sits in the career instead of just a date string.
+const AXIS_FROM = 2018 + 8 / 12;
+const toYears = (ym) => {
+  if (!ym) {
+    const d = new Date();
+    return d.getFullYear() + d.getMonth() / 12;
+  }
+  const [y, m] = ym.split("-").map(Number);
+  return y + (m - 1) / 12;
+};
+
+function SpanBar({ span, active, todayLabel }) {
+  const total = toYears(null) - AXIS_FROM;
+  const start = toYears(span[0]);
+  const end = toYears(span[1]);
+  const left = ((start - AXIS_FROM) / total) * 100;
+  const width = Math.max(((end - start) / total) * 100, 2);
+  return (
+    <Item className="span-bar" variants={innerItem} aria-hidden="true">
+      <div className="span-track">
+        <Item
+          as="span"
+          className={`span-seg${active ? " span-seg--active" : ""}`}
+          variants={drawItem}
+          style={{ left: `${left}%`, width: `${width}%` }}
+        />
+      </div>
+      <div className="span-labels">
+        <span>2018</span>
+        <span>{todayLabel}</span>
+      </div>
+    </Item>
+  );
+}
 
 // Grows the timeline fill line based on scroll position through the section.
 function useTimelineProgress() {
@@ -145,6 +193,7 @@ const i18n = {
     experience: {
       label: "Experiencia",
       title: "Trayectoria profesional",
+      today: "Hoy",
       items: [
         {
           role: "CTO",
@@ -152,6 +201,7 @@ const i18n = {
           companyUrl: "https://ai2solutions.es",
           type: "Full-time",
           period: "Abr 2026 — Presente",
+          span: ["2026-04", null],
           desc: "Lidero la estrategia tecnológica de un estudio de desarrollo con IA en Madrid: diseño y puesta en producción de agentes de IA para empresas (atención por WhatsApp, CRM inteligente, automatización de documentos y operaciones).",
           tags: ["AI Agents", "LLMs", "Architecture", "Leadership"],
           active: true,
@@ -163,6 +213,7 @@ const i18n = {
             "https://www.cunef.edu/en/faculty-and-research/sanchez-rueda-oscar/",
           type: "Part-time",
           period: "Jun 2025 — Presente",
+          span: ["2025-06", null],
           desc: "Profesor en una de las universidades de negocios más prestigiosas de Madrid, donde imparto Machine Learning, Deep Learning, Cloud Computing y Big Data. Diseño programas formativos que combinan teoría con aplicación real en industria.",
           tags: ["Machine Learning", "Deep Learning", "Cloud Computing", "Big Data", "Teaching"],
           active: true,
@@ -172,6 +223,7 @@ const i18n = {
           company: "UNIR",
           type: "Part-time",
           period: "Mar 2026 — Sep 2026",
+          span: ["2026-03", "2026-09"],
           desc: "Dirigí y evalué Trabajos Fin de Máster en programas de Inteligencia Artificial, guiando a alumnos en sus proyectos de investigación aplicada.",
           tags: ["AI Research", "Mentoring", "Academic Review"],
           active: false,
@@ -181,6 +233,7 @@ const i18n = {
           company: "Ego Cogito",
           type: "Full-time",
           period: "Oct 2020 — Mar 2026 · 5 años 6 meses",
+          span: ["2020-10", "2026-03"],
           desc: "Lideré la transformación digital como CTO de facto: arquitectura cloud en GCP, pipelines ETL, automatización de procesos y estrategia de datos para clientes de alto impacto. Crecimiento desde Data Engineer a Head del departamento en 15 meses.",
           tags: [
             "GCP",
@@ -197,6 +250,7 @@ const i18n = {
           company: "Boston Consulting Group",
           type: "Full-time",
           period: "Sep 2018 — Oct 2020 · 2 años 2 meses",
+          span: ["2018-09", "2020-10"],
           desc: "Consultoría estratégica y desarrollo backend en Python para proyectos de grandes empresas. Participación en equipos multidisciplinares resolviendo problemas complejos de negocio con tecnología.",
           tags: ["Python", "Strategy", "Backend", "Consulting"],
           active: false,
@@ -308,6 +362,7 @@ const i18n = {
     experience: {
       label: "Experience",
       title: "Professional journey",
+      today: "Today",
       items: [
         {
           role: "CTO",
@@ -315,6 +370,7 @@ const i18n = {
           companyUrl: "https://ai2solutions.es",
           type: "Full-time",
           period: "Apr 2026 — Present",
+          span: ["2026-04", null],
           desc: "Leading technology strategy at a Madrid-based AI development studio: designing and shipping AI agents for businesses to production (WhatsApp support, smart CRM, document and operations automation).",
           tags: ["AI Agents", "LLMs", "Architecture", "Leadership"],
           active: true,
@@ -326,6 +382,7 @@ const i18n = {
             "https://www.cunef.edu/en/faculty-and-research/sanchez-rueda-oscar/",
           type: "Part-time",
           period: "Jun 2025 — Present",
+          span: ["2025-06", null],
           desc: "Professor at one of Madrid's most prestigious business universities, teaching Machine Learning, Deep Learning, Cloud Computing and Big Data. Designing curricula that bridge theory with real industry applications.",
           tags: ["Machine Learning", "Deep Learning", "Cloud Computing", "Big Data", "Teaching"],
           active: true,
@@ -335,6 +392,7 @@ const i18n = {
           company: "UNIR",
           type: "Part-time",
           period: "Mar 2026 — Sep 2026",
+          span: ["2026-03", "2026-09"],
           desc: "Supervised and evaluated Master's theses in Artificial Intelligence programs, guiding students through applied research projects.",
           tags: ["AI Research", "Mentoring", "Academic Review"],
           active: false,
@@ -344,6 +402,7 @@ const i18n = {
           company: "Ego Cogito",
           type: "Full-time",
           period: "Oct 2020 — Mar 2026 · 5 yrs 6 mos",
+          span: ["2020-10", "2026-03"],
           desc: "Led digital transformation as de facto CTO: GCP cloud architecture, ETL pipelines, process automation and data strategy for high-impact clients. Grew from Data Engineer to Head of department in 15 months.",
           tags: [
             "GCP",
@@ -360,6 +419,7 @@ const i18n = {
           company: "Boston Consulting Group",
           type: "Full-time",
           period: "Sep 2018 — Oct 2020 · 2 yrs 2 mos",
+          span: ["2018-09", "2020-10"],
           desc: "Strategic consulting and Python backend development for major corporate projects in cross-functional teams solving complex business problems with technology.",
           tags: ["Python", "Strategy", "Backend", "Consulting"],
           active: false,
@@ -607,14 +667,15 @@ export default function App() {
             <span className="timeline-fill" />
           </span>
           {t.experience.items.map((exp, i) => (
-            <Reveal
+            <RevealCard
               direction="left"
               amount={0.4}
               className={`timeline-item${exp.active ? " timeline-item--active" : ""}`}
               data-agent-item={slugify(exp.company)}
               key={i}
             >
-              <div className="timeline-header">
+              <Item as="span" className="timeline-dot" variants={dotItem} aria-hidden="true" />
+              <Item className="timeline-header" variants={innerItem}>
                 <span className="timeline-role">{exp.role}</span>
                 {exp.companyUrl ? (
                   <a
@@ -628,19 +689,22 @@ export default function App() {
                 ) : (
                   <span className="timeline-company">{exp.company}</span>
                 )}
-              </div>
-              <div className="timeline-meta">
+              </Item>
+              <Item className="timeline-meta" variants={innerItem}>
                 {exp.type} · {exp.period}
-              </div>
-              <p className="timeline-desc">{exp.desc}</p>
+              </Item>
+              <SpanBar span={exp.span} active={exp.active} todayLabel={t.experience.today} />
+              <Item as="p" className="timeline-desc" variants={innerItem}>
+                {exp.desc}
+              </Item>
               <div className="timeline-tags">
                 {exp.tags.map((tag) => (
-                  <span className="tag" key={tag}>
+                  <Item as="span" className="tag" variants={pillItem} key={tag}>
                     {tag}
-                  </span>
+                  </Item>
                 ))}
               </div>
-            </Reveal>
+            </RevealCard>
           ))}
         </div>
       </section>
@@ -653,13 +717,15 @@ export default function App() {
         </Reveal>
         <RevealGroup className="skills-grid">
           {skillCategories.map((cat, i) => (
-            <Item className="skill-category" key={i}>
-              <div className="skill-cat-title">{cat.title}</div>
+            <Item className="skill-category" variants={cardItem} key={i}>
+              <Item className="skill-cat-title" variants={innerItem}>
+                {cat.title}
+              </Item>
               <div className="skill-list">
                 {cat.items.map((s) => (
-                  <span className="skill-pill" key={s}>
+                  <Item as="span" className="skill-pill" variants={pillItem} key={s}>
                     {s}
-                  </span>
+                  </Item>
                 ))}
               </div>
             </Item>
@@ -675,12 +741,19 @@ export default function App() {
         </Reveal>
         <RevealGroup className="edu-grid" stagger={0.07}>
           {t.education.items.map((edu, i) => (
-            <Item className="edu-card" key={i}>
+            <Item className="edu-card" variants={cardItem} key={i}>
+              <Item as="span" className="card-accent" variants={drawItem} aria-hidden="true" />
               <div className="edu-info">
-                <div className="edu-degree">{edu.degree}</div>
-                <div className="edu-school">{edu.school}</div>
+                <Item className="edu-degree" variants={innerItem}>
+                  {edu.degree}
+                </Item>
+                <Item className="edu-school" variants={innerItem}>
+                  {edu.school}
+                </Item>
               </div>
-              <div className="edu-year">{edu.year}</div>
+              <Item className="edu-year" variants={pillItem}>
+                {edu.year}
+              </Item>
             </Item>
           ))}
         </RevealGroup>
@@ -696,20 +769,29 @@ export default function App() {
           {t.projects.items.map((p, i) => (
             <TiltCard
               className="project-card tilt"
-              variants={revealItem}
+              variants={cardItem}
               data-agent-item={slugify(p.title)}
               key={i}
             >
-              <div className="project-title">
+              <Item as="span" className="card-accent" variants={drawItem} aria-hidden="true" />
+              <Parallax className="project-index">
+                {String(i + 1).padStart(2, "0")}
+              </Parallax>
+              <Item className="project-title" variants={innerItem}>
                 {p.url ? (
                   <a href={p.url} target="_blank" rel="noopener noreferrer">
                     {p.title}
+                    <span className="project-arrow" aria-hidden="true">
+                      ↗
+                    </span>
                   </a>
                 ) : (
                   p.title
                 )}
-              </div>
-              <p className="project-desc">{p.desc}</p>
+              </Item>
+              <Item as="p" className="project-desc" variants={innerItem}>
+                {p.desc}
+              </Item>
             </TiltCard>
           ))}
         </RevealGroup>
@@ -723,12 +805,17 @@ export default function App() {
         </Reveal>
         <RevealGroup className="recommendations-grid" stagger={0.1}>
           {t.recommendations.items.map((rec, i) => (
-            <Item as="blockquote" className="recommendation-card" key={i}>
-              <p className="recommendation-text">{rec.text}</p>
-              <footer className="recommendation-author">
+            <Item as="blockquote" className="recommendation-card" variants={cardItem} key={i}>
+              <Item as="span" className="recommendation-mark" variants={dotItem} aria-hidden="true">
+                “
+              </Item>
+              <Item as="p" className="recommendation-text" variants={innerItem}>
+                {rec.text}
+              </Item>
+              <Item as="footer" className="recommendation-author" variants={innerItem}>
                 <div className="recommendation-name">{rec.name}</div>
                 <div className="recommendation-role">{rec.role}</div>
-              </footer>
+              </Item>
             </Item>
           ))}
         </RevealGroup>
