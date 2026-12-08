@@ -17,6 +17,7 @@ import {
 import AskAgent from "./AskAgent";
 import Kpis from "./Kpis";
 import Constellation from "./Constellation";
+import HeroField from "./HeroField";
 import {
   FitContext,
   FitBanner,
@@ -633,6 +634,7 @@ export default function App() {
 
       {/* HERO */}
       <section className="hero">
+        <HeroField />
         <RevealGroup className="hero-content" stagger={0.12} amount={0.1}>
           <Item className="hero-id">
             <img
