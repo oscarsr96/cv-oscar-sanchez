@@ -332,7 +332,41 @@ function sidebarSection(doc, title, y) {
   doc.line(12, y + 1.5, 58, y + 1.5);
 }
 
-function drawMain(doc, lang) {
+const slug = (s) =>
+  s
+    .replace(/\(.*?\)/g, "")
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+
+// Box summarising the role the visitor asked about, from the CV agent's fit.
+function drawFitBox(doc, fit, lang, x, y, w) {
+  const label = lang === "en" ? "TAILORED FOR" : "ADAPTADO PARA";
+  doc.setFont("helvetica", "normal");
+  doc.setFontSize(8.5);
+  const lines = doc.splitTextToSize(fit.summary, w - 30);
+  const h = 13 + lines.length * 3.8;
+  doc.setFillColor(...COLORS.sidebar);
+  doc.roundedRect(x, y, w, h, 2, 2, "F");
+  doc.setFont("helvetica", "bold");
+  doc.setFontSize(20);
+  doc.setTextColor(...COLORS.primary);
+  doc.text(`${fit.score}%`, x + w - 4, y + 10, { align: "right" });
+  doc.setFontSize(7);
+  doc.text(label, x + 4, y + 5.5);
+  doc.setFontSize(10);
+  doc.setTextColor(...COLORS.text);
+  doc.text(fit.role, x + 4, y + 10.5);
+  doc.setFont("helvetica", "normal");
+  doc.setFontSize(8.5);
+  doc.setTextColor(...COLORS.muted);
+  doc.text(lines, x + 4, y + 15);
+  return h;
+}
+
+function drawMain(doc, lang, fit) {
   const x = 78;
   const maxW = 120;
   let y = 18;
@@ -372,7 +406,8 @@ function drawMain(doc, lang) {
 
   doc.setFillColor(...COLORS.primary);
   doc.rect(x, y, maxW, 0.6, "F");
-  y += 10;
+  y += fit ? 5 : 10;
+  if (fit) y += drawFitBox(doc, fit, lang, x, y, maxW) + 7;
 
   // Experience
   doc.setFont("helvetica", "bold");
@@ -381,7 +416,11 @@ function drawMain(doc, lang) {
   doc.text(t.expTitle, x, y);
   y += 9;
 
-  t.jobs.forEach((job) => {
+  const score = (job) => fit?.items[slug(job.company)]?.score ?? -1;
+  const jobs = fit
+    ? [...t.jobs].sort((a, b) => score(b) - score(a))
+    : t.jobs;
+  jobs.forEach((job) => {
     doc.setFillColor(...job.color);
     doc.circle(x + 1.5, y - 1, 1.2, "F");
 
@@ -534,14 +573,18 @@ function loadImageAsBase64(url) {
 
 let cachedPhoto = null;
 
-async function buildCV(lang) {
+async function buildCV(lang, fit) {
   const { jsPDF } = await import("jspdf");
   const doc = new jsPDF({ unit: "mm", format: "a4" });
   if (!cachedPhoto) cachedPhoto = await loadImageAsBase64("/foto.png");
   const photoBase64 = cachedPhoto;
   drawSidebar(doc, photoBase64, lang);
-  drawMain(doc, lang);
-  doc.save(LANG[lang].filename);
+  drawMain(doc, lang, fit);
+  doc.save(
+    fit
+      ? LANG[lang].filename.replace(".pdf", `_${slug(fit.role)}.pdf`)
+      : LANG[lang].filename,
+  );
 }
 
 export async function generateCV() {
@@ -550,4 +593,8 @@ export async function generateCV() {
 
 export async function generateCVen() {
   await buildCV("en");
+}
+
+export async function generateTailoredCV(lang, fit) {
+  await buildCV(lang, fit);
 }

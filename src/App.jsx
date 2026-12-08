@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { motion } from "framer-motion";
-import { generateCV, generateCVen } from "./generateCV";
+import { LayoutGroup, motion } from "framer-motion";
+import { generateCV, generateCVen, generateTailoredCV } from "./generateCV";
 import {
   Reveal,
   RevealGroup,
@@ -16,6 +16,15 @@ import {
 } from "./motion";
 import AskAgent from "./AskAgent";
 import Kpis from "./Kpis";
+import {
+  FitContext,
+  FitBanner,
+  FitBadge,
+  LAYOUT_SPRING,
+  fitClass,
+  sortByFit,
+  useFitWhenSeen,
+} from "./fit";
 
 const prefersReducedMotion = () =>
   typeof window !== "undefined" &&
@@ -531,10 +540,27 @@ const skillCategories = [
 export default function App() {
   const timelineRef = useTimelineProgress();
   const [lang, setLang] = useState("es");
+  const [fit, setFit] = useState(null);
+  const [expRef, expFit] = useFitWhenSeen(fit);
+  const [projRef, projFit] = useFitWhenSeen(fit);
   const t = i18n[lang];
+  const experience = sortByFit(t.experience.items, (e) => slugify(e.company), expFit);
+  const projects = sortByFit(
+    t.projects.items.map((p, i) => ({ ...p, index: i })),
+    (p) => slugify(p.title),
+    projFit,
+  );
+  const download = () =>
+    fit ? generateTailoredCV(lang, fit) : lang === "es" ? generateCV() : generateCVen();
+
+  useEffect(() => {
+    document.body.classList.toggle("fit-on", !!fit);
+  }, [fit]);
 
   return (
+    <FitContext.Provider value={fit}>
     <div>
+      <FitBanner lang={lang} onDownload={download} onClose={() => setFit(null)} />
       {/* NAV */}
       <nav className="nav">
         <a
@@ -570,7 +596,7 @@ export default function App() {
           <li>
             <button
               className="btn-download"
-              onClick={lang === "es" ? generateCV : generateCVen}
+              onClick={download}
             >
               {t.nav.download}
             </button>
@@ -591,7 +617,7 @@ export default function App() {
       <div className="mobile-actions">
         <button
           className="btn-download"
-          onClick={lang === "es" ? generateCV : generateCVen}
+          onClick={download}
         >
           {t.nav.download}
         </button>
@@ -621,7 +647,7 @@ export default function App() {
             Óscar Sánchez Rueda
           </Item>
           <Item className="hero-agent">
-            <AskAgent lang={lang} />
+            <AskAgent lang={lang} onFit={setFit} />
           </Item>
           <Item className="hero-cta">
             <a
@@ -662,18 +688,27 @@ export default function App() {
           <span className="section-label">{t.experience.label}</span>
           <h2 className="section-title">{t.experience.title}</h2>
         </Reveal>
-        <div className="timeline" ref={timelineRef}>
+        <div className="timeline" ref={(el) => { timelineRef.current = el; expRef.current = el; }}>
           <span className="timeline-track" aria-hidden="true">
             <span className="timeline-fill" />
           </span>
-          {t.experience.items.map((exp, i) => (
+          <LayoutGroup id="experience">
+          {experience.map((exp) => {
+            const id = slugify(exp.company);
+            return (
+            <motion.div
+              layout="position"
+              transition={LAYOUT_SPRING}
+              className={`fit-cell${fitClass(fit, id)}`}
+              key={id}
+            >
             <RevealCard
               direction="left"
               amount={0.4}
               className={`timeline-item${exp.active ? " timeline-item--active" : ""}`}
-              data-agent-item={slugify(exp.company)}
-              key={i}
+              data-agent-item={id}
             >
+              <FitBadge id={id} lang={lang} />
               <Item as="span" className="timeline-dot" variants={dotItem} aria-hidden="true" />
               <Item className="timeline-header" variants={innerItem}>
                 <span className="timeline-role">{exp.role}</span>
@@ -705,7 +740,10 @@ export default function App() {
                 ))}
               </div>
             </RevealCard>
-          ))}
+            </motion.div>
+            );
+          })}
+          </LayoutGroup>
         </div>
       </section>
 
@@ -723,7 +761,12 @@ export default function App() {
               </Item>
               <div className="skill-list">
                 {cat.items.map((s) => (
-                  <Item as="span" className="skill-pill" variants={pillItem} key={s}>
+                  <Item
+                    as="span"
+                    className={`skill-pill${fit?.skills.includes(s) ? " skill-pill--fit" : ""}`}
+                    variants={pillItem}
+                    key={s}
+                  >
                     {s}
                   </Item>
                 ))}
@@ -765,18 +808,27 @@ export default function App() {
           <span className="section-label">{t.projects.label}</span>
           <h2 className="section-title">{t.projects.title}</h2>
         </Reveal>
-        <RevealGroup className="projects-grid">
-          {t.projects.items.map((p, i) => (
+        <RevealGroup className="projects-grid" ref={projRef}>
+          <LayoutGroup id="projects">
+          {projects.map((p) => {
+            const id = slugify(p.title);
+            return (
+            <motion.div
+              layout="position"
+              transition={LAYOUT_SPRING}
+              className={`fit-cell${fitClass(fit, id)}`}
+              key={id}
+            >
             <TiltCard
               className="project-card tilt"
               variants={cardItem}
-              data-agent-item={slugify(p.title)}
-              key={i}
+              data-agent-item={id}
             >
               <Item as="span" className="card-accent" variants={drawItem} aria-hidden="true" />
               <Parallax className="project-index">
-                {String(i + 1).padStart(2, "0")}
+                {String(p.index + 1).padStart(2, "0")}
               </Parallax>
+              <FitBadge id={id} lang={lang} />
               <Item className="project-title" variants={innerItem}>
                 {p.url ? (
                   <a href={p.url} target="_blank" rel="noopener noreferrer">
@@ -793,7 +845,10 @@ export default function App() {
                 {p.desc}
               </Item>
             </TiltCard>
-          ))}
+            </motion.div>
+            );
+          })}
+          </LayoutGroup>
         </RevealGroup>
       </section>
 
@@ -842,5 +897,6 @@ export default function App() {
         <p>Óscar Sánchez Rueda &copy; {new Date().getFullYear()}</p>
       </footer>
     </div>
+    </FitContext.Provider>
   );
 }

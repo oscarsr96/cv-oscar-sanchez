@@ -11,13 +11,17 @@ const copy = {
       "¿Qué hace como CTO de AI2 Solutions?",
       "¿Qué es Control Tower?",
       "¿Tiene experiencia con GCP?",
-      "¿Por qué contratarle?",
+      "Busco un Head of AI para una fintech…",
+      "Pega aquí una oferta de empleo…",
     ],
     suggestions: [
+      "Busco un CTO para una startup de IA generativa",
       "¿Qué hace Control Tower?",
-      "¿Por qué contratarle como CTO?",
       "Resúmeme su trayectoria en 20 segundos",
     ],
+    fitHint: "Describe un puesto o pega una oferta y el CV se reorganiza para ti.",
+    matching: "Reorganizando el CV para este puesto",
+    seeFit: "Ver CV adaptado",
     send: "Preguntar",
     thinking: "Pensando",
     goTo: "Ver en la página",
@@ -36,13 +40,17 @@ const copy = {
       "What does he do as CTO of AI2 Solutions?",
       "What is Control Tower?",
       "Does he have GCP experience?",
-      "Why should we hire him?",
+      "We need a Head of AI for a fintech…",
+      "Paste a job description here…",
     ],
     suggestions: [
+      "We're hiring a CTO for a GenAI startup",
       "What does Control Tower do?",
-      "Why hire him as a CTO?",
       "Sum up his career in 20 seconds",
     ],
+    fitHint: "Describe a role or paste a job post and the CV rearranges itself for you.",
+    matching: "Rearranging the CV for this role",
+    seeFit: "See tailored CV",
     send: "Ask",
     thinking: "Thinking",
     goTo: "Show on page",
@@ -110,13 +118,15 @@ export function goToTarget(section, item) {
   setTimeout(() => el.classList.remove("agent-highlight"), 2600);
 }
 
-export default function AskAgent({ lang }) {
+export default function AskAgent({ lang, onFit }) {
   const t = copy[lang];
   const [input, setInput] = useState("");
   const [focused, setFocused] = useState(false);
   const [history, setHistory] = useState([]);
   const [answer, setAnswer] = useState("");
   const [target, setTarget] = useState(null);
+  const [matching, setMatching] = useState(false);
+  const [fitted, setFitted] = useState(false);
   const [status, setStatus] = useState("idle");
   const [error, setError] = useState(null);
   const abortRef = useRef(null);
@@ -130,7 +140,7 @@ export default function AskAgent({ lang }) {
   useEffect(() => () => abortRef.current?.abort(), []);
 
   async function ask(question) {
-    const q = question.trim().slice(0, 500);
+    const q = question.trim().slice(0, 2000);
     if (!q || status === "loading") return;
     abortRef.current?.abort();
     const controller = new AbortController();
@@ -140,8 +150,11 @@ export default function AskAgent({ lang }) {
     setInput("");
     setAnswer("");
     setTarget(null);
+    setMatching(false);
+    setFitted(false);
     setError(null);
     setStatus("loading");
+    window.dispatchEvent(new CustomEvent("agent:state", { detail: "thinking" }));
 
     let text = "";
     let nav = null;
@@ -172,6 +185,12 @@ export default function AskAgent({ lang }) {
           if (event.type === "text") {
             text += event.text;
             setAnswer(text);
+          } else if (event.type === "matching") {
+            setMatching(true);
+            window.dispatchEvent(new CustomEvent("agent:state", { detail: "matching" }));
+          } else if (event.type === "match") {
+            onFit?.(event.fit);
+            setFitted(true);
           } else if (event.type === "navigate") {
             nav = { section: event.section, item: event.item };
           } else if (event.type === "error") {
@@ -184,8 +203,11 @@ export default function AskAgent({ lang }) {
       if (e.name === "AbortError") return;
       setError(e.message);
       setStatus("error");
+      window.dispatchEvent(new CustomEvent("agent:state", { detail: "idle" }));
       return;
     }
+    setMatching(false);
+    window.dispatchEvent(new CustomEvent("agent:state", { detail: "idle" }));
 
     setHistory([...messages, { role: "assistant", content: text }]);
     setStatus("done");
@@ -202,8 +224,11 @@ export default function AskAgent({ lang }) {
     setHistory([]);
     setAnswer("");
     setTarget(null);
+    setMatching(false);
+    setFitted(false);
     setError(null);
     setStatus("idle");
+    window.dispatchEvent(new CustomEvent("agent:state", { detail: "idle" }));
     inputRef.current?.focus();
   };
 
@@ -222,7 +247,7 @@ export default function AskAgent({ lang }) {
             id="agent-input"
             ref={inputRef}
             value={input}
-            maxLength={500}
+            maxLength={2000}
             autoComplete="off"
             onChange={(e) => setInput(e.target.value)}
             onFocus={() => setFocused(true)}
@@ -276,6 +301,14 @@ export default function AskAgent({ lang }) {
                 )}
               </p>
             )}
+            {matching && status === "loading" && (
+              <span className="agent-matching">
+                <span className="agent-matching-bars" aria-hidden="true">
+                  <i /><i /><i />
+                </span>
+                {t.matching}
+              </span>
+            )}
             {status === "error" && (
               <p className="agent-text agent-text--error">
                 {t.errors[error] || t.errors.default}{" "}
@@ -287,7 +320,15 @@ export default function AskAgent({ lang }) {
             )}
             {status !== "loading" && (
               <div className="agent-actions">
-                {target && (
+                {fitted && (
+                  <button
+                    className="agent-link agent-link--primary"
+                    onClick={() => goToTarget("experience")}
+                  >
+                    {t.seeFit} ↓
+                  </button>
+                )}
+                {target && !fitted && (
                   <button
                     className="agent-link agent-link--primary"
                     onClick={() => goToTarget(target.section, target.item)}
@@ -304,7 +345,10 @@ export default function AskAgent({ lang }) {
         )}
       </AnimatePresence>
 
-      <p className="agent-disclaimer">{t.disclaimer}</p>
+      <p className="agent-disclaimer">
+        {status === "idle" ? `${t.fitHint} ` : ""}
+        {t.disclaimer}
+      </p>
     </div>
   );
 }
