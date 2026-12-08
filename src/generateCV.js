@@ -358,7 +358,10 @@ function drawFitBox(doc, fit, lang, x, y, w) {
   doc.text(label, x + 4, y + 5.5);
   doc.setFontSize(10);
   doc.setTextColor(...COLORS.text);
-  doc.text(fit.role, x + 4, y + 10.5);
+  let role = fit.role;
+  while (role.length > 4 && doc.getTextWidth(role) > w - 34) role = role.slice(0, -2);
+  if (role !== fit.role) role = role.trimEnd() + "\u2026";
+  doc.text(role, x + 4, y + 10.5);
   doc.setFont("helvetica", "normal");
   doc.setFontSize(8.5);
   doc.setTextColor(...COLORS.muted);
@@ -465,7 +468,11 @@ function drawMain(doc, lang, fit) {
   doc.text(t.projTitle, x, y);
   y += 9;
 
-  t.projects.forEach((p) => {
+  const pScore = (p) => fit?.items[slug(p.name)]?.score ?? -1;
+  const projects = fit
+    ? [...t.projects].sort((a, b) => pScore(b) - pScore(a))
+    : t.projects;
+  projects.forEach((p) => {
     doc.setFontSize(8.5);
     const projLines = doc.splitTextToSize(p.desc, maxW - 6);
     if (y + 5 + projLines.length * 4 > 285) {
@@ -582,7 +589,7 @@ async function buildCV(lang, fit) {
   drawMain(doc, lang, fit);
   doc.save(
     fit
-      ? LANG[lang].filename.replace(".pdf", `_${slug(fit.role)}.pdf`)
+      ? LANG[lang].filename.replace(".pdf", `_${slug(fit.role).slice(0, 40).replace(/-$/, "")}.pdf`)
       : LANG[lang].filename,
   );
 }

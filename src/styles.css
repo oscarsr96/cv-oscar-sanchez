@@ -19,7 +19,7 @@
   --color-success: #15803d;
   --color-warning: #b45309;
   --color-danger: #b91c1c;
-  --glow-primary: rgba(168, 84, 56, 0.35);
+  --glow-primary: color-mix(in srgb, var(--color-primary) 35%, transparent);
 
   --font-display: "Playfair Display", Georgia, serif;
   --font-body: "Inter", system-ui, sans-serif;
@@ -37,6 +37,40 @@
   --ease: cubic-bezier(0.4, 0, 0.2, 1);
 }
 
+/* Warm "ink" dark theme — same hues, lifted for contrast on a dark ground. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-primary: #e08a68;
+  --color-secondary: #cfa868;
+  --color-surface: #211c17;
+  --color-base: #15120f;
+  --color-on-surface: #f2eadf;
+  --color-on-primary: #1a1310;
+  --color-accent-bg: #2c251e;
+  --color-muted: #a6998a;
+  --color-border: #3a3129;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 10px 28px rgba(0, 0, 0, 0.5);
+  --shadow-overlay: 0 14px 40px rgba(0, 0, 0, 0.55);
+}
+
+/* Circular reveal when switching theme (View Transitions API). */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-new(root) {
+  clip-path: circle(0 at var(--vt-x, 50%) var(--vt-y, 0%));
+  animation: theme-reveal 700ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes theme-reveal {
+  to {
+    clip-path: circle(var(--vt-r, 150vmax) at var(--vt-x, 50%) var(--vt-y, 0%));
+  }
+}
+
 html {
   scroll-behavior: smooth;
 }
@@ -50,7 +84,7 @@ body {
 }
 
 ::selection {
-  background: rgba(168, 84, 56, 0.16);
+  background: color-mix(in srgb, var(--color-primary) 16%, transparent);
   color: var(--color-on-surface);
 }
 
@@ -72,7 +106,7 @@ a:hover {
   z-index: 100;
   padding: 0 40px;
   height: 64px;
-  background: rgba(250, 247, 241, 0.85);
+  background: color-mix(in srgb, var(--color-base) 85%, transparent);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--color-border);
@@ -178,7 +212,7 @@ a:hover {
     z-index: 100;
     padding: 12px 20px;
     gap: 10px;
-    background: rgba(250, 247, 241, 0.92);
+    background: color-mix(in srgb, var(--color-base) 92%, transparent);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     border-top: 1px solid var(--color-border);
@@ -305,7 +339,7 @@ a:hover {
 .agent-field:focus-within {
   border-color: var(--color-primary);
   box-shadow:
-    0 0 0 4px rgba(168, 84, 56, 0.12),
+    0 0 0 4px color-mix(in srgb, var(--color-primary) 12%, transparent),
     var(--shadow-md);
 }
 
@@ -498,11 +532,11 @@ a:hover {
 @keyframes agent-highlight {
   0%,
   100% {
-    box-shadow: 0 0 0 0 rgba(168, 84, 56, 0);
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-primary) 0%, transparent);
   }
   20%,
   60% {
-    box-shadow: 0 0 0 6px rgba(168, 84, 56, 0.28);
+    box-shadow: 0 0 0 6px color-mix(in srgb, var(--color-primary) 28%, transparent);
   }
 }
 
@@ -832,12 +866,12 @@ section {
   100% {
     box-shadow:
       0 0 0 4px var(--color-base),
-      0 0 0 0 rgba(168, 84, 56, 0.45);
+      0 0 0 0 color-mix(in srgb, var(--color-primary) 45%, transparent);
   }
   50% {
     box-shadow:
       0 0 0 4px var(--color-base),
-      0 0 0 8px rgba(168, 84, 56, 0);
+      0 0 0 8px color-mix(in srgb, var(--color-primary) 0%, transparent);
   }
 }
 
@@ -955,7 +989,7 @@ a.timeline-company:hover {
 }
 
 .tag:hover {
-  background: rgba(168, 84, 56, 0.12);
+  background: color-mix(in srgb, var(--color-primary) 12%, transparent);
 }
 
 /* ---- SKILLS ---- */
@@ -1153,7 +1187,7 @@ a.timeline-company:hover {
   opacity: 0;
   background: radial-gradient(
     320px circle at var(--mx, 50%) var(--my, 50%),
-    rgba(168, 84, 56, 0.14),
+    color-mix(in srgb, var(--color-primary) 14%, transparent),
     transparent 60%
   );
   transition: opacity 200ms var(--ease);
@@ -1425,6 +1459,9 @@ a.timeline-company:hover {
   color: var(--color-muted);
 }
 .fit-banner-role {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   font-family: var(--font-display);
   font-size: 17px;
   color: var(--color-on-surface);
@@ -1899,4 +1936,168 @@ body.fit-on section {
 .career-year-steps li.is-active {
   width: 34px;
   background: var(--color-primary);
+}
+
+/* ---- THEME TOGGLE + KBD ---- */
+.btn-theme,
+.btn-kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  height: 34px;
+  min-width: 34px;
+  padding: 0 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+  background: transparent;
+  color: var(--color-on-surface);
+  cursor: pointer;
+  transition: background 200ms var(--ease), border-color 200ms var(--ease);
+}
+.btn-theme:hover,
+.btn-kbd:hover {
+  background: var(--color-accent-bg);
+  border-color: var(--color-primary);
+}
+.btn-kbd kbd {
+  font: 500 11px var(--font-mono);
+  color: var(--color-muted);
+}
+
+/* ---- ATMOSPHERE ---- */
+.spotlight {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 600ms var(--ease);
+  background: radial-gradient(
+    520px circle at var(--sx, 50%) var(--sy, 30%),
+    color-mix(in srgb, var(--color-primary) 9%, transparent),
+    transparent 70%
+  );
+}
+.spotlight.is-on {
+  opacity: 1;
+}
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  pointer-events: none;
+  opacity: 0.06;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.4 0 0 0 0 0.3 0 0 0 0 0.2 0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+:root[data-theme="dark"] .grain {
+  mix-blend-mode: screen;
+  opacity: 0.05;
+}
+.hero {
+  background: transparent;
+}
+
+/* ---- COMMAND PALETTE ---- */
+.palette-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 14vh;
+  background: color-mix(in srgb, var(--color-base) 55%, transparent);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+.palette {
+  width: min(580px, calc(100vw - 32px));
+  border-radius: 14px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-overlay), 0 30px 80px -20px var(--glow-primary);
+  overflow: hidden;
+}
+.palette-field {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 18px;
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-primary);
+  font-family: var(--font-mono);
+}
+.palette-field input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  font: 400 16px var(--font-body);
+  color: var(--color-on-surface);
+}
+.palette-field input::placeholder {
+  color: var(--color-muted);
+}
+.palette-list {
+  list-style: none;
+  max-height: 52vh;
+  overflow-y: auto;
+  padding: 6px;
+}
+.palette-group {
+  padding: 10px 12px 4px;
+  font: 500 10px var(--font-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+.palette-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  color: var(--color-on-surface);
+  cursor: pointer;
+  isolation: isolate;
+}
+.palette-item.is-active {
+  background: var(--color-accent-bg);
+  box-shadow: inset 2px 0 0 var(--color-primary);
+}
+.palette-icon {
+  width: 22px;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--color-primary);
+}
+.palette-foot {
+  padding: 10px 18px;
+  border-top: 1px solid var(--color-border);
+  font: 400 11px var(--font-mono);
+  color: var(--color-muted);
+}
+
+.nav-logo,
+.nav-links a,
+.nav-links button {
+  white-space: nowrap;
+}
+@media (max-width: 1180px) {
+  .btn-kbd {
+    display: none;
+  }
+  .nav-links {
+    gap: 18px;
+  }
+}
+@media (max-width: 1000px) {
+  .nav-links li:has(> a) {
+    display: none;
+  }
 }

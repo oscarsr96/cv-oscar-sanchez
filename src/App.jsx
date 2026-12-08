@@ -20,6 +20,13 @@ import Constellation from "./Constellation";
 import HeroField from "./HeroField";
 import CareerYear from "./CareerYear";
 import {
+  Atmosphere,
+  CommandPalette,
+  ThemeToggle,
+  useCommandPalette,
+  useTheme,
+} from "./chrome";
+import {
   FitContext,
   FitBanner,
   FitBadge,
@@ -560,9 +567,67 @@ export default function App() {
     document.body.classList.toggle("fit-on", !!fit);
   }, [fit]);
 
+  const [theme, toggleTheme] = useTheme();
+  const [paletteOpen, setPaletteOpen] = useCommandPalette();
+  const es = lang === "es";
+  const sectionIcons = { about: "◎", experience: "↗", skills: "✳", education: "◇", projects: "▣", recommendations: "❝" };
+  const commands = [
+    ...Object.keys(sectionIcons).map((id) => ({
+      id: `go-${id}`,
+      group: "nav",
+      icon: sectionIcons[id],
+      label: t.nav[id],
+      keywords: id,
+      run: () => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" }),
+    })),
+    {
+      id: "download",
+      group: "actions",
+      icon: "↓",
+      label: fit ? (es ? "Descargar CV adaptado" : "Download tailored CV") : t.nav.download,
+      keywords: "pdf cv",
+      run: download,
+    },
+    {
+      id: "theme",
+      group: "actions",
+      icon: theme === "dark" ? "☀" : "☾",
+      label: theme === "dark" ? (es ? "Modo claro" : "Light mode") : es ? "Modo oscuro" : "Dark mode",
+      keywords: "theme tema dark light",
+      run: () => toggleTheme(),
+    },
+    {
+      id: "lang",
+      group: "actions",
+      icon: "⇄",
+      label: es ? "Switch to English" : "Cambiar a español",
+      keywords: "language idioma",
+      run: () => setLang(es ? "en" : "es"),
+    },
+    {
+      id: "linkedin",
+      group: "actions",
+      icon: "in",
+      label: "LinkedIn",
+      keywords: "contact contacto",
+      run: () => window.open("https://www.linkedin.com/in/oscar-sanchez-8573a4162/?skipRedirect=true", "_blank", "noopener"),
+    },
+    ...(fit
+      ? [{ id: "fit-off", group: "actions", icon: "×", label: es ? "Salir del modo encaje" : "Exit fit mode", run: () => setFit(null) }]
+      : []),
+  ];
+  const themeLabel = theme === "dark" ? (es ? "Modo claro" : "Light mode") : es ? "Modo oscuro" : "Dark mode";
+
   return (
     <FitContext.Provider value={fit}>
     <div>
+      <Atmosphere />
+      <CommandPalette
+        open={paletteOpen}
+        onClose={() => setPaletteOpen(false)}
+        lang={lang}
+        commands={commands}
+      />
       <FitBanner lang={lang} onDownload={download} onClose={() => setFit(null)} />
       {/* NAV */}
       <nav className="nav">
@@ -606,6 +671,19 @@ export default function App() {
           </li>
           <li>
             <button
+              className="btn-kbd"
+              onClick={() => setPaletteOpen(true)}
+              aria-label={es ? "Abrir paleta de comandos" : "Open command palette"}
+            >
+              <kbd>⌘</kbd>
+              <kbd>K</kbd>
+            </button>
+          </li>
+          <li>
+            <ThemeToggle theme={theme} onToggle={toggleTheme} label={themeLabel} />
+          </li>
+          <li>
+            <button
               className="btn-lang"
               onClick={() => setLang(lang === "es" ? "en" : "es")}
               aria-label="Toggle language"
@@ -624,6 +702,7 @@ export default function App() {
         >
           {t.nav.download}
         </button>
+        <ThemeToggle theme={theme} onToggle={toggleTheme} label={themeLabel} />
         <button
           className="btn-lang"
           onClick={() => setLang(lang === "es" ? "en" : "es")}

@@ -139,6 +139,18 @@ export default function AskAgent({ lang, onFit }) {
 
   useEffect(() => () => abortRef.current?.abort(), []);
 
+  // Questions sent from the command palette.
+  const askRef = useRef(null);
+  askRef.current = ask;
+  useEffect(() => {
+    const onAsk = (e) => {
+      window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? "auto" : "smooth" });
+      askRef.current?.(String(e.detail || ""));
+    };
+    window.addEventListener("agent:ask", onAsk);
+    return () => window.removeEventListener("agent:ask", onAsk);
+  }, []);
+
   async function ask(question) {
     const q = question.trim().slice(0, 2000);
     if (!q || status === "loading") return;
