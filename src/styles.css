@@ -1801,3 +1801,102 @@ body.fit-on section {
   z-index: 0;
   pointer-events: none;
 }
+
+/* ---- CAREER YEAR (sticky narrative) ---- */
+.experience-layout {
+  position: relative;
+}
+.career-year {
+  display: none;
+}
+@media (min-width: 1280px) {
+  .experience-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+  .career-year {
+    display: flex;
+    flex-direction: column;
+    position: sticky;
+    top: calc(50vh - 120px);
+    align-self: start;
+    margin-left: -250px;
+    width: 210px;
+    grid-row: 1;
+    grid-column: 1;
+    z-index: 0;
+  }
+  .career-year > * {
+    flex: none;
+  }
+  .timeline {
+    grid-row: 1;
+    grid-column: 1;
+  }
+}
+.career-year-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+  margin-bottom: 4px;
+}
+.career-year-num {
+  position: relative;
+  height: 1em;
+  font-family: var(--font-display);
+  font-size: 84px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--color-primary);
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  box-sizing: content-box;
+}
+.career-year-num span {
+  display: block;
+}
+.career-year-meta {
+  display: flex;
+  flex-direction: column;
+  margin-top: 10px;
+  line-height: 1.35;
+}
+.career-year-range {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--color-secondary);
+  margin-bottom: 6px;
+}
+.career-year-role {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--color-on-surface);
+}
+.career-year-company {
+  font-size: 13px;
+  color: var(--color-muted);
+}
+.career-year-steps {
+  list-style: none;
+  display: flex;
+  gap: 6px;
+  margin-top: 18px;
+}
+.career-year-steps li {
+  width: 18px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--color-border);
+  transition: background 300ms var(--ease), width 300ms var(--ease);
+}
+.career-year-steps li.is-past {
+  background: var(--color-secondary);
+}
+.career-year-steps li.is-active {
+  width: 34px;
+  background: var(--color-primary);
+}

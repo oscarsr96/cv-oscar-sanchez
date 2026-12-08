@@ -18,6 +18,7 @@ import AskAgent from "./AskAgent";
 import Kpis from "./Kpis";
 import Constellation from "./Constellation";
 import HeroField from "./HeroField";
+import CareerYear from "./CareerYear";
 import {
   FitContext,
   FitBanner,
@@ -691,6 +692,14 @@ export default function App() {
           <span className="section-label">{t.experience.label}</span>
           <h2 className="section-title">{t.experience.title}</h2>
         </Reveal>
+        <div className="experience-layout">
+        <CareerYear
+          items={experience}
+          idOf={(e) => slugify(e.company)}
+          label={t.experience.label}
+          presentLabel={t.experience.today}
+          containerRef={timelineRef}
+        />
         <div className="timeline" ref={(el) => { timelineRef.current = el; expRef.current = el; }}>
           <span className="timeline-track" aria-hidden="true">
             <span className="timeline-fill" />
@@ -747,6 +756,7 @@ export default function App() {
             );
           })}
           </LayoutGroup>
+        </div>
         </div>
       </section>
 
