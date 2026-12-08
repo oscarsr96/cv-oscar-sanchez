@@ -208,6 +208,7 @@ export default function AskAgent({ lang, onFit }) {
     }
     setMatching(false);
     window.dispatchEvent(new CustomEvent("agent:state", { detail: "idle" }));
+    window.dispatchEvent(new CustomEvent("agent:answer", { detail: text }));
 
     setHistory([...messages, { role: "assistant", content: text }]);
     setStatus("done");

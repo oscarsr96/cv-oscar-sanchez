@@ -1615,3 +1615,181 @@ a.timeline-company:hover {
 body.fit-on section {
   scroll-margin-top: 150px;
 }
+
+/* ---- SKILLS CONSTELLATION ---- */
+.constellation {
+  display: none;
+  position: relative;
+  border-radius: var(--radius-hero);
+  background:
+    radial-gradient(ellipse at 50% 40%, var(--color-surface) 0%, transparent 70%),
+    var(--color-accent-bg);
+  border: 1px solid var(--color-border);
+  overflow: hidden;
+}
+@media (min-width: 769px) {
+  .constellation {
+    display: block;
+  }
+  .skills-grid {
+    display: none;
+  }
+}
+.constellation-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.c-link {
+  stroke: var(--color-border);
+  stroke-width: 1;
+  transition: stroke 300ms var(--ease), stroke-opacity 300ms var(--ease), stroke-width 300ms var(--ease);
+}
+.c-link--hub {
+  stroke: var(--color-muted);
+  stroke-opacity: 0.35;
+}
+.c-link--co {
+  stroke-dasharray: 2 5;
+  stroke-opacity: 0.2;
+}
+.c-link--on {
+  stroke: var(--color-primary);
+  stroke-opacity: 0.85;
+  stroke-width: 1.6;
+  stroke-dasharray: none;
+}
+.c-link--dim {
+  stroke-opacity: 0.12;
+}
+.c-node {
+  cursor: default;
+  transition: opacity 300ms var(--ease);
+}
+.c-node--skill {
+  cursor: pointer;
+  outline: none;
+}
+.c-float-inner {
+  animation: c-float 6s ease-in-out infinite;
+  animation-delay: calc(var(--float-delay) * -1);
+}
+@keyframes c-float {
+  0%, 100% { translate: 0 0; }
+  33% { translate: 2px -4px; }
+  66% { translate: -2px 3px; }
+}
+.c-dot {
+  fill: var(--color-surface);
+  stroke: var(--color-primary);
+  stroke-width: 1.5;
+  transition: fill 300ms var(--ease), r 300ms var(--ease);
+}
+.c-node--hub .c-dot {
+  fill: var(--color-on-surface);
+  stroke: none;
+}
+.c-halo {
+  fill: var(--color-primary);
+  opacity: 0;
+  transition: opacity 300ms var(--ease);
+}
+.c-label {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  fill: var(--color-on-surface);
+  paint-order: stroke;
+  stroke: var(--color-accent-bg);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.c-node--hub .c-label {
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.c-node--dim {
+  opacity: 0.25;
+}
+.c-node--focus .c-dot,
+.c-node--fit .c-dot,
+.c-node--mention .c-dot {
+  fill: var(--color-primary);
+}
+.c-node--focus .c-halo,
+.c-node--fit .c-halo {
+  opacity: 0.14;
+}
+.c-node--mention .c-halo {
+  animation: c-mention 1.4s var(--ease) infinite;
+}
+@keyframes c-mention {
+  0%, 100% { opacity: 0.05; }
+  50% { opacity: 0.25; }
+}
+.c-node--skill:focus-visible .c-halo {
+  opacity: 0.25;
+}
+.constellation-info {
+  position: absolute;
+  left: 20px;
+  bottom: 16px;
+  right: 20px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-height: 30px;
+  font-size: 13px;
+  pointer-events: none;
+}
+.constellation-info > * {
+  pointer-events: auto;
+}
+.constellation-hint {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--color-muted);
+}
+.constellation-skill {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 17px;
+  color: var(--color-on-surface);
+}
+.constellation-used {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-muted);
+}
+.constellation-chip {
+  font: 500 12px var(--font-body);
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--color-primary);
+  background: var(--color-surface);
+  color: var(--color-primary);
+  cursor: pointer;
+}
+.constellation-chip:hover {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+/* Cards that use the skill under the cursor */
+.skill-linked {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+  transition: outline-color 200ms var(--ease);
+}
+@media (prefers-reduced-motion: reduce) {
+  .c-float-inner,
+  .c-node--mention .c-halo {
+    animation: none;
+  }
+}

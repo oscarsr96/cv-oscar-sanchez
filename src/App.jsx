@@ -16,6 +16,7 @@ import {
 } from "./motion";
 import AskAgent from "./AskAgent";
 import Kpis from "./Kpis";
+import Constellation from "./Constellation";
 import {
   FitContext,
   FitBanner,
@@ -753,6 +754,14 @@ export default function App() {
           <span className="section-label">{t.skills.label}</span>
           <h2 className="section-title">{t.skills.title}</h2>
         </Reveal>
+        <Constellation
+          categories={skillCategories}
+          itemNames={Object.fromEntries([
+            ...t.experience.items.map((e) => [slugify(e.company), e.company]),
+            ...t.projects.items.map((p) => [slugify(p.title), p.title]),
+          ])}
+          lang={lang}
+        />
         <RevealGroup className="skills-grid">
           {skillCategories.map((cat, i) => (
             <Item className="skill-category" variants={cardItem} key={i}>
