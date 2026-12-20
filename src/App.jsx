@@ -612,6 +612,14 @@ export default function App() {
       keywords: "contact contacto",
       run: () => window.open("https://www.linkedin.com/in/oscar-sanchez-8573a4162/?skipRedirect=true", "_blank", "noopener"),
     },
+    {
+      id: "github",
+      group: "actions",
+      icon: "gh",
+      label: "GitHub",
+      keywords: "code código repos",
+      run: () => window.open("https://github.com/oscarsr96", "_blank", "noopener"),
+    },
     ...(fit
       ? [{ id: "fit-off", group: "actions", icon: "×", label: es ? "Salir del modo encaje" : "Exit fit mode", run: () => setFit(null) }]
       : []),
@@ -740,6 +748,14 @@ export default function App() {
               className="btn btn-primary"
             >
               LinkedIn
+            </a>
+            <a
+              href="https://github.com/oscarsr96"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-outline"
+            >
+              GitHub
             </a>
             <a href="#experience" className="btn btn-outline">
               {t.hero.cta}
@@ -985,6 +1001,9 @@ export default function App() {
             rel="noopener noreferrer"
           >
             LinkedIn
+          </a>
+          <a href="https://github.com/oscarsr96" target="_blank" rel="noopener noreferrer">
+            GitHub
           </a>
           <a
             href="https://www.cunef.edu/en/faculty-and-research/sanchez-rueda-oscar/"

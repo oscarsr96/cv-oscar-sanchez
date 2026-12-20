@@ -250,9 +250,17 @@ function drawSidebar(doc, photoBase64, lang) {
   doc.setTextColor(...COLORS.muted);
   doc.text("Madrid, Spain", 12, y);
   y += 5.5;
-  doc.text("linkedin.com/in/", 12, y);
+  doc.textWithLink("linkedin.com/in/", 12, y, {
+    url: "https://www.linkedin.com/in/oscar-sanchez-8573a4162/",
+  });
   y += 4.5;
-  doc.text("oscar-sanchez-8573a4162", 12, y);
+  doc.textWithLink("oscar-sanchez-8573a4162", 12, y, {
+    url: "https://www.linkedin.com/in/oscar-sanchez-8573a4162/",
+  });
+  y += 5.5;
+  doc.textWithLink("github.com/oscarsr96", 12, y, {
+    url: "https://github.com/oscarsr96",
+  });
   y += 10;
 
   // Languages

@@ -9,7 +9,7 @@ Artificial Intelligence (UNIR). 8+ years of experience in technology, moving
 from strategy consulting at BCG to leading data and cloud teams, and today
 CTO of an AI development studio. Spanish (native), English (C1 Cambridge).
 
-Contact: LinkedIn https://www.linkedin.com/in/oscar-sanchez-8573a4162/
+Contact: LinkedIn https://www.linkedin.com/in/oscar-sanchez-8573a4162/ · GitHub https://github.com/oscarsr96 (code for this CV site is public there)
 
 ## Experience
 
