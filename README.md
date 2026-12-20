@@ -1,67 +1,69 @@
-# Óscar Sánchez Rueda — CV interactivo
+# Óscar Sánchez Rueda — Interactive CV
+
+**English** · [Español](README.es.md)
 
 **🔗 [cv-oscar-sanchez.vercel.app](https://cv-oscar-sanchez.vercel.app)**
 
-Mi CV como web: un agente de IA responde preguntas sobre mi trayectoria y, si le describes un puesto, reorganiza el CV en directo según cuánto encaja cada experiencia.
+My CV as a website: an AI agent answers questions about my career and, if you describe a role, reorganises the CV live based on how well each experience fits.
 
-![Hero en modo claro](docs/screenshot-light.png)
+![Hero in light mode](docs/screenshot-light.png)
 
-## Qué tiene
+## Features
 
-- **Pregunta a mi CV.** Un agente con Claude Haiku 5.5 responde en streaming usando solo mi perfil. Puede llevarte a la sección o tarjeta de la que habla.
-- **Modo encaje.** Escribe "Busco un CTO para una startup de IA generativa" o pega una oferta. El agente puntúa cada experiencia y proyecto de 0 a 100, con una razón corta, y las tarjetas se reordenan con animación cuando llegas a ellas. Puedes descargar un PDF adaptado a ese puesto.
-- **Constelación de skills.** Un grafo de fuerzas (d3-force) une cada tecnología con los proyectos donde la he usado. Al pasar el cursor por una skill se iluminan esas tarjetas en la página.
-- **Hero vivo.** Un campo de partículas en canvas: se aparta del cursor, orbita la caja de preguntas mientras el agente piensa y cae hacia abajo cuando el CV se reorganiza.
-- **Trayectoria con scroll.** El año y el puesto se quedan fijos en un lateral y van cambiando mientras recorres la experiencia.
-- **Modo oscuro** con una transición circular que nace del botón (View Transitions API).
-- **⌘K.** Una paleta de comandos para navegar, descargar el CV, cambiar tema o idioma, o preguntar al agente.
-- **PDF generado en el navegador** con jsPDF, en español o inglés.
-- Bilingüe (ES/EN), responsive y respeta `prefers-reduced-motion`.
+- **Ask my CV.** A Claude Haiku 5.5 agent streams answers grounded only in my profile. It can take you to the section or card it's talking about.
+- **Fit mode.** Type "Looking for a CTO for a generative AI startup" or paste a job post. The agent scores every experience and project from 0 to 100 with a short reason, and the cards reshuffle with an animation as you scroll to them. You can download a PDF tailored to that role.
+- **Skills constellation.** A force-directed graph (d3-force) links each technology to the projects where I used it. Hovering a skill lights up those cards across the page.
+- **Living hero.** A canvas particle field that moves away from the cursor, orbits the question box while the agent thinks and streams down when the CV reorganises.
+- **Scroll-driven career.** The year and role stay pinned to the side and change as you scroll through the experience.
+- **Dark mode** with a circular transition that grows from the toggle (View Transitions API).
+- **⌘K.** A command palette to navigate, download the CV, switch theme or language, or ask the agent.
+- **PDF generated in the browser** with jsPDF, in Spanish or English.
+- Bilingual (ES/EN), responsive and respects `prefers-reduced-motion`.
 
-| Modo oscuro | Constelación de skills |
+| Dark mode | Skills constellation |
 | --- | --- |
-| ![Modo oscuro](docs/screenshot-dark.png) | ![Constelación](docs/screenshot-constellation.png) |
+| ![Dark mode](docs/screenshot-dark.png) | ![Constellation](docs/screenshot-constellation.png) |
 
 ## Stack
 
-React 19 · Vite · framer-motion · d3-force · jsPDF · Anthropic SDK · Vercel (hosting + función serverless)
+React 19 · Vite · framer-motion · d3-force · jsPDF · Anthropic SDK · Vercel (hosting + serverless function)
 
-## Cómo funciona el agente
+## How the agent works
 
-`api/ask.mjs` es una función de Vercel que llama a Claude con mi perfil (`api/_profile.mjs`) como contexto y dos herramientas con `strict: true`:
+`api/ask.mjs` is a Vercel function that calls Claude with my profile (`api/_profile.mjs`) as context and two tools with `strict: true`:
 
-- `go_to_section`: el navegador hace scroll y resalta la tarjeta indicada.
-- `match_role`: devuelve la puntuación global y la de cada experiencia y proyecto para un puesto. El frontend la usa para reordenar la página y generar el PDF adaptado.
+- `go_to_section`: the browser scrolls to and highlights the given card.
+- `match_role`: returns an overall score plus a score for each experience and project for a given role. The frontend uses it to reorder the page and build the tailored PDF.
 
-La respuesta se envía como NDJSON (`text`, `navigate`, `matching`, `match`, `error`, `done`). Para limitar abusos se valida el Origin, se limitan la longitud de la pregunta y del historial, y hay un límite por IP aproximado. El tope de gasto real está configurado en la consola de Anthropic.
+The response is streamed as NDJSON (`text`, `navigate`, `matching`, `match`, `error`, `done`). To limit abuse, the Origin is checked, question and history length are capped, and there is an approximate per-IP rate limit. The real spend cap is set in the Anthropic console.
 
-## Desarrollo local
+## Local development
 
 ```bash
 npm install
-npm run dev          # solo frontend (el agente no responde)
+npm run dev          # frontend only (the agent won't answer)
 ```
 
-Para probar también el agente:
+To run the agent too:
 
 ```bash
 echo "ANTHROPIC_API_KEY=sk-ant-..." > .env.local
 npx vercel dev
 ```
 
-## Estructura
+## Structure
 
 ```
 api/
-  ask.mjs            # endpoint del agente (streaming NDJSON + herramientas)
-  _profile.mjs       # perfil que usa el agente como contexto
+  ask.mjs            # agent endpoint (NDJSON streaming + tools)
+  _profile.mjs       # profile the agent uses as context
 src/
-  App.jsx            # contenido ES/EN y layout
-  AskAgent.jsx       # caja de preguntas del hero
-  fit.jsx            # modo encaje: banner, badges, reordenación
-  Constellation.jsx  # grafo de skills
-  HeroField.jsx      # partículas del hero
-  CareerYear.jsx     # año fijo durante el scroll
-  chrome.jsx         # tema, foco del cursor, paleta ⌘K
-  generateCV.js      # PDF (normal y adaptado)
+  App.jsx            # ES/EN content and layout
+  AskAgent.jsx       # hero question box
+  fit.jsx            # fit mode: banner, badges, reordering
+  Constellation.jsx  # skills graph
+  HeroField.jsx      # hero particles
+  CareerYear.jsx     # pinned year while scrolling
+  chrome.jsx         # theme, cursor spotlight, ⌘K palette
+  generateCV.js      # PDF (standard and tailored)
 ```
